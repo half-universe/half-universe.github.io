@@ -334,6 +334,48 @@ audio.file-view{border:none;background:transparent}
 .catsan-name{font-family:var(--hand);font-size:14px;color:#a96a78;margin-top:-2px}
 @media (max-width:560px){.catsan-wrap img{width:56px}.catsan-bubble{right:40px;bottom:62px;font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.catsan-wrap img{animation:none}}
+
+/* ===== watercolor house hero ===== */
+body{background:
+  radial-gradient(circle at 15% 8%,rgba(246,205,211,.28),transparent 34%),
+  radial-gradient(circle at 88% 22%,rgba(191,227,208,.32),transparent 36%),
+  radial-gradient(circle at 50% 95%,rgba(247,232,189,.38),transparent 42%),
+  #fdf6e9}
+.house-hero{position:relative;z-index:1;max-width:560px;margin:22px auto 0}
+.house-hero>img{display:block;width:100%;height:auto;border-radius:18px;
+  box-shadow:0 14px 34px rgba(160,120,100,.20),0 3px 10px rgba(160,120,100,.12)}
+.door-hot{position:absolute;top:58%;width:20%;height:23%;margin:0;padding:0;
+  background:transparent;border:none;border-radius:999px 999px 16px 16px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .35s ease,box-shadow .35s ease}
+.door-hot.diary-hot{left:25%}
+.door-hot.collect-hot{left:54%}
+.door-hot:hover,.door-hot:active{
+  background:radial-gradient(ellipse at 50% 42%,rgba(255,220,150,.42),rgba(255,220,150,.10) 62%,transparent 78%);
+  box-shadow:inset 0 0 34px rgba(255,205,120,.45),0 0 26px rgba(255,205,120,.35)}
+.door-hot:focus-visible{outline:none;
+  background:radial-gradient(ellipse at 50% 42%,rgba(255,220,150,.42),rgba(255,220,150,.10) 62%,transparent 78%);
+  box-shadow:inset 0 0 34px rgba(255,205,120,.5),0 0 0 3px rgba(232,167,180,.65),0 0 26px rgba(255,205,120,.4)}
+.door-sign{position:absolute;left:50%;top:-13%;transform:translate(-50%,-50%);
+  width:72%;text-align:center;pointer-events:none;
+  font-family:"Huiwen-mincho","汇文明朝体","Songti SC",serif;
+  font-size:clamp(14px,4.4vw,24px);letter-spacing:.1em;text-indent:.1em;line-height:1;
+  color:#7a4a35;text-shadow:0 1px 0 rgba(255,248,232,.75)}
+.door-en{position:absolute;left:50%;top:11%;transform:translateX(-50%);
+  width:110%;text-align:center;pointer-events:none;
+  font-family:"Huiwen-mincho","汇文明朝体","Songti SC",serif;
+  font-size:clamp(11px,3vw,15px);letter-spacing:.04em;line-height:1.2;
+  color:rgba(255,253,246,.92);text-shadow:0 1px 3px rgba(122,74,53,.45)}
+.catsan-hot{position:absolute;left:15%;top:69%;width:12%;height:14%;z-index:5;
+  margin:0;padding:0;background:transparent;border:none;border-radius:40% 40% 18px 18px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent}
+.catsan-hot .catsan-bubble{left:90%;right:auto;bottom:135%;pointer-events:none;
+  font-size:clamp(12px,3.2vw,14px);padding:4px 10px;white-space:nowrap}
+@media (max-width:560px){
+  .house-hero{margin-top:16px}
+  .house-hero>img{border-radius:14px}
+}
+@media (prefers-reduced-motion:reduce){.door-hot{transition:none}}
 </style>
 </head>
 <body>
@@ -348,49 +390,20 @@ audio.file-view{border:none;background:transparent}
     <div class="welcome" id="welcome" contenteditable="true" spellcheck="false" aria-label="欢迎语，可编辑"></div>
   </div>
 
-  <div class="house-stage">
-    <span class="hstar s1">✧</span><span class="hstar s2">✦</span><span class="hstar s3">✧</span>
-    <span class="hstar s4">✦</span><span class="hstar s5">✧</span><span class="hstar s6">✦</span>
-    <div class="chimney"><i></i><i></i><i></i></div>
-    <div class="roof"></div>
-    <div class="wall">
-      <div class="star-window" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><path d="M50 4 L60 36 L94 30 L68 52 L82 84 L50 66 L18 84 L32 52 L6 30 L40 36 Z" fill="#fdf0c0" stroke="#e8c96a" stroke-width="3" stroke-linejoin="round"/></svg>
-      </div>
-      <div class="house-sign">my little house ♡</div>
-      <div class="house-doors">
-        <button class="house-door diary-door" onclick="go('diary')" aria-label="进入记录本">
-          <span class="leaf"></span>
-          <span class="door-plaque">记录本</span>
-          <span class="door-en2">my diary</span>
-          <span class="door-cap">只记录每天的心情<br>一两句话就好</span>
-          <span class="knob"></span>
-        </button>
-        <button class="house-door collect-door" onclick="go('collect')" aria-label="进入收藏本">
-          <span class="leaf"></span>
-          <span class="door-plaque">收藏本</span>
-          <span class="door-en2">my collection</span>
-          <span class="door-cap">收藏视频、网址和书<br>在下面写自己的感想</span>
-          <span class="knob"></span>
-        </button>
-      </div>
-      <svg class="dog" viewBox="0 0 80 90" aria-hidden="true">
-        <ellipse cx="22" cy="34" rx="13" ry="20" fill="#9a6a4f"/>
-        <ellipse cx="58" cy="34" rx="13" ry="20" fill="#9a6a4f"/>
-        <circle cx="40" cy="34" r="24" fill="#a97a5c"/>
-        <ellipse cx="40" cy="72" rx="17" ry="16" fill="#a97a5c"/>
-        <circle cx="32" cy="34" r="2.6" fill="#4a3226"/><circle cx="48" cy="34" r="2.6" fill="#4a3226"/>
-        <ellipse cx="40" cy="42" rx="4" ry="3" fill="#4a3226"/>
-        <ellipse cx="29" cy="86" rx="6" ry="4" fill="#8a5f45"/><ellipse cx="51" cy="86" rx="6" ry="4" fill="#8a5f45"/>
-      </svg>
-      <button class="catsan-wrap" onclick="catsanTalk()" aria-label="Catsan">
-        <span class="catsan-bubble" id="catsanBubble">我在门口等你 ♡</span>
-        <img src="assets/catsan.webp" alt="Catsan">
-        <div class="catsan-name">Catsan</div>
-      </button>
-    </div>
-    <div class="ground"></div>
-  </div>
+  <figure class="house-hero">
+    <img src="assets/house.webp" alt="水彩小房子：粉色墙、棕色条纹屋顶、星星窗，墙上有粉色和薄荷绿两扇门，粉色门旁站着灰色小猫 Catsan" width="993" height="1250">
+    <button class="door-hot diary-hot" onclick="go('diary')" aria-label="进入记录本，只记录每天的心情">
+      <span class="door-sign" aria-hidden="true">记录本</span>
+      <span class="door-en" aria-hidden="true">my diary</span>
+    </button>
+    <button class="door-hot collect-hot" onclick="go('collect')" aria-label="进入收藏本，收藏视频、网址和书并写感想">
+      <span class="door-sign" aria-hidden="true">收藏本</span>
+      <span class="door-en" aria-hidden="true">my collection</span>
+    </button>
+    <button class="catsan-hot" onclick="catsanTalk()" aria-label="Catsan，点一点和它说话">
+      <span class="catsan-bubble" id="catsanBubble">我在门口等你 ♡</span>
+    </button>
+  </figure>
 
   <div class="home-note">
     <div class="backup-row">

@@ -261,6 +261,78 @@ body{font-size:18px;-webkit-font-smoothing:none}
 .site-name{letter-spacing:2px}
 input,textarea,select{font-size:18px}
 img{image-rendering:auto}
+
+/* ===== one house, two doors ===== */
+.house-stage{position:relative;z-index:1;max-width:680px;margin:26px auto 0;padding:34px 6px 0}
+.hstar{position:absolute;font-size:30px;line-height:1;pointer-events:none;animation:twinkle 3.6s ease-in-out infinite}
+.hstar.s1{left:2%;top:0;color:#eec25e}.hstar.s2{left:16%;top:22px;color:#efa9ba;font-size:22px;animation-delay:.7s}
+.hstar.s3{right:4%;top:6px;color:#efa9ba}.hstar.s4{right:18%;top:30px;color:#eec25e;font-size:20px;animation-delay:1.2s}
+.hstar.s5{left:-2px;top:150px;color:#efa9ba;font-size:24px;animation-delay:.4s}
+.hstar.s6{right:-2px;top:170px;color:#eec25e;font-size:24px;animation-delay:1.6s}
+@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.9) rotate(-6deg)}50%{opacity:1;transform:scale(1.12) rotate(6deg)}}
+.chimney{position:absolute;right:15%;top:38px;width:40px;height:74px;background:#8a6552;border:3px solid #6b4a3f;z-index:0}
+.chimney i{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;background:rgba(255,255,255,.9);border-radius:50%!important;animation:smoke 4.5s ease-in-out infinite}
+.chimney i:nth-child(1){top:-20px}.chimney i:nth-child(2){top:-38px;width:22px;height:22px;margin-left:-11px;animation-delay:1.4s}
+.chimney i:nth-child(3){top:-60px;width:28px;height:28px;margin-left:-14px;animation-delay:2.8s}
+.roof{position:relative;z-index:2;height:158px;margin:0 -2%;
+  clip-path:polygon(0 100%,13% 34%,30% 14%,52% 2%,72% 26%,100% 100%);
+  background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(0,0,0,.14)),
+    repeating-linear-gradient(90deg,#6b4a3f 0 36px,#ab8f7f 36px 56px);
+  filter:drop-shadow(0 8px 8px rgba(120,80,70,.25))}
+.wall{position:relative;z-index:1;margin:-4px 3.5% 0;padding:20px 18px 0;
+  background:
+    radial-gradient(circle at 18% 22%,rgba(255,255,255,.55),transparent 34%),
+    radial-gradient(circle at 82% 60%,rgba(244,160,180,.45),transparent 42%),
+    radial-gradient(circle at 55% 95%,rgba(255,255,255,.4),transparent 46%),
+    linear-gradient(180deg,#f8d3dc,#f5c2cf 70%,#f2b7c6);
+  border:3px solid #e3a3b4;border-top:none;
+  box-shadow:6px 6px 0 rgba(160,120,100,.20)}
+.star-window{width:104px;height:104px;margin:2px auto 0;background:#f0a9bc;border:4px solid #e58fa5;
+  border-radius:22px!important;display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 22px rgba(253,240,192,.85),0 0 26px rgba(253,230,160,.55)}
+.star-window svg{width:82px;height:82px;animation:twinkle 4.2s ease-in-out infinite}
+.house-sign{text-align:center;font-family:var(--hand);font-size:20px;color:#a96a78;margin:10px 0 4px}
+.house-doors{display:flex;gap:6%;justify-content:center;align-items:flex-end;margin-top:12px}
+.house-door{position:relative;flex:0 1 42%;max-width:240px;height:262px;border:6px solid #fff6ec;
+  border-bottom:none;border-radius:130px 130px 0 0!important;cursor:pointer;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;padding:44px 8px 0;color:#fff;
+  box-shadow:inset 0 0 0 3px rgba(120,70,80,.18),inset -14px 0 24px rgba(0,0,0,.10);
+  transition:transform .3s ease,filter .3s ease;background:#f3d9a4}
+.house-door .leaf{position:absolute;inset:0;transform-origin:left center;transition:transform .65s cubic-bezier(.34,1.25,.5,1);z-index:1}
+.diary-door .leaf{background:linear-gradient(165deg,#f2a7ba,#e58aa2)}
+.collect-door .leaf{background:linear-gradient(165deg,#a9d8bf,#7fbc9c)}
+.house-door .leaf::after{content:"";position:absolute;inset:16px 14px;border:3px solid rgba(255,255,255,.55);border-radius:110px 110px 0 0}
+.house-door:hover,.house-door:focus-visible{filter:brightness(1.05)}
+.house-door:hover .leaf,.house-door:focus-visible .leaf,.house-door:active .leaf{transform:perspective(520px) rotateY(-34deg)}
+.door-plaque{position:relative;z-index:2;background:#fff8ec;color:#8a5a4a;font-family:var(--serif);
+  font-size:27px;letter-spacing:.22em;text-indent:.22em;padding:5px 14px 5px 18px;
+  border:3px solid #d9b48f;box-shadow:3px 3px 0 rgba(120,80,60,.25)}
+.door-en2{position:relative;z-index:2;font-family:var(--hand);font-size:18px;color:#fff;margin-top:12px;text-shadow:1px 1px 0 rgba(120,70,80,.35)}
+.door-cap{position:relative;z-index:2;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.95);margin-top:8px;text-shadow:1px 1px 0 rgba(120,70,80,.3)}
+.knob{position:absolute;z-index:3;right:16px;top:56%;width:13px;height:13px;border-radius:50%!important;
+  background:#fff3cf;border:2px solid #d9b48f;box-shadow:1px 2px 3px rgba(0,0,0,.25)}
+.dog{pointer-events:none;position:absolute;left:4px;bottom:2px;width:62px;height:auto;z-index:3;filter:drop-shadow(2px 3px 2px rgba(120,80,60,.25))}
+.ground{height:40px;margin:0 -2%;position:relative;z-index:0;
+  background:repeating-conic-gradient(#f6cdd3 0% 25%,#fff7f8 0% 50%) 0 0/30px 30px;
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);opacity:.85}
+.home-note{background:transparent;border:none;box-shadow:none!important;margin-top:18px;padding:0}
+.backup-row{justify-content:center;margin-top:0}
+@media (max-width:640px){
+  .house-stage{padding-top:30px}
+  .roof{height:112px}
+  .chimney{width:30px;height:54px;top:44px}
+  .wall{padding:14px 10px 0;margin-left:1.5%;margin-right:1.5%}
+  .star-window{width:80px;height:80px}.star-window svg{width:62px;height:62px}
+  .house-door{height:228px;padding-top:36px;border-width:5px}
+  .door-plaque{font-size:22px;padding:4px 9px 4px 13px}
+  .door-cap{font-size:13px}
+  .dog{width:46px;left:0}
+  .hstar.s5,.hstar.s6{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .hstar,.star-window svg,.chimney i{animation:none!important}
+  .house-door .leaf{transition:none}
+}
 </style>
 </head>
 <body>
@@ -275,29 +347,43 @@ img{image-rendering:auto}
     <div class="welcome" id="welcome" contenteditable="true" spellcheck="false" aria-label="欢迎语，可编辑"></div>
   </div>
 
-  <div class="hero-wrap">
-    <figure class="hero-figure">
-      <img src="assets/hero-house.jpg" alt="蕾丝花边框里薄荷绿墙、粉色屋顶的小房子">
-      <figcaption class="hero-caption">my little house ♡</figcaption>
-    </figure>
-    <div class="scrap scrap-left"><img src="assets/crayon-house.jpg" alt="蜡笔云朵里挂着的小房子手绘" loading="lazy"></div>
-    <div class="scrap scrap-right"><img src="assets/handwriting-tape.jpg" alt="粉色胶带贴着的手写字纸片" loading="lazy"></div>
-    <div class="checker"></div>
-  </div>
-
-  <div class="doors">
-    <button class="door-card record" onclick="go('diary')">
-      <img class="door-photo" src="assets/pink-door.jpg" alt="手绘的半开粉色门和粉白棋盘格地面" loading="lazy">
-      <p class="door-title">记录本</p>
-      <div class="door-en">my diary</div>
-      <p class="door-desc">只记录每天的心情<br>一两句话就好</p>
-    </button>
-    <button class="door-card collect" onclick="go('collect')">
-      <img class="door-photo" src="assets/pink-binder.jpg" alt="粉色硫酸纸活页和蕾丝花纹" loading="lazy">
-      <p class="door-title">收藏本</p>
-      <div class="door-en">my collection</div>
-      <p class="door-desc">收藏视频、网址和书<br>在下面写自己的感想</p>
-    </button>
+  <div class="house-stage">
+    <span class="hstar s1">✧</span><span class="hstar s2">✦</span><span class="hstar s3">✧</span>
+    <span class="hstar s4">✦</span><span class="hstar s5">✧</span><span class="hstar s6">✦</span>
+    <div class="chimney"><i></i><i></i><i></i></div>
+    <div class="roof"></div>
+    <div class="wall">
+      <div class="star-window" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M50 4 L60 36 L94 30 L68 52 L82 84 L50 66 L18 84 L32 52 L6 30 L40 36 Z" fill="#fdf0c0" stroke="#e8c96a" stroke-width="3" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="house-sign">my little house ♡</div>
+      <div class="house-doors">
+        <button class="house-door diary-door" onclick="go('diary')" aria-label="进入记录本">
+          <span class="leaf"></span>
+          <span class="door-plaque">记录本</span>
+          <span class="door-en2">my diary</span>
+          <span class="door-cap">只记录每天的心情<br>一两句话就好</span>
+          <span class="knob"></span>
+        </button>
+        <button class="house-door collect-door" onclick="go('collect')" aria-label="进入收藏本">
+          <span class="leaf"></span>
+          <span class="door-plaque">收藏本</span>
+          <span class="door-en2">my collection</span>
+          <span class="door-cap">收藏视频、网址和书<br>在下面写自己的感想</span>
+          <span class="knob"></span>
+        </button>
+      </div>
+      <svg class="dog" viewBox="0 0 80 90" aria-hidden="true">
+        <ellipse cx="22" cy="34" rx="13" ry="20" fill="#9a6a4f"/>
+        <ellipse cx="58" cy="34" rx="13" ry="20" fill="#9a6a4f"/>
+        <circle cx="40" cy="34" r="24" fill="#a97a5c"/>
+        <ellipse cx="40" cy="72" rx="17" ry="16" fill="#a97a5c"/>
+        <circle cx="32" cy="34" r="2.6" fill="#4a3226"/><circle cx="48" cy="34" r="2.6" fill="#4a3226"/>
+        <ellipse cx="40" cy="42" rx="4" ry="3" fill="#4a3226"/>
+        <ellipse cx="29" cy="86" rx="6" ry="4" fill="#8a5f45"/><ellipse cx="51" cy="86" rx="6" ry="4" fill="#8a5f45"/>
+      </svg>
+    </div>
+    <div class="ground"></div>
   </div>
 
   <div class="home-note">

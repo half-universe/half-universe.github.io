@@ -69,6 +69,48 @@ input,textarea,select{font-family:inherit;color:var(--ink)}
 .checker{height:34px;max-width:420px;margin:-6px auto 0;border-radius:4px;opacity:.75;
   background:repeating-conic-gradient(var(--pink) 0% 25%,#fff7f8 0% 50%) 0 0/26px 26px;
   -webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent)}
+
+/* ---------- her mood-board images ---------- */
+.hero-wrap{position:relative;z-index:1;max-width:680px;margin:14px auto 0;padding:18px 14px 8px;
+  background:url("assets/wallpaper.jpg") center/340px auto repeat;border-radius:22px;
+  box-shadow:inset 0 0 0 1px rgba(233,220,200,.8),var(--shadow)}
+.hero-figure{position:relative;margin:0 auto;max-width:520px;background:#fffdf8;padding:10px 10px 14px;
+  border-radius:8px;box-shadow:0 12px 28px rgba(150,115,95,.22);transform:rotate(-.6deg);
+  animation:breathe 7s ease-in-out infinite}
+.hero-figure img{display:block;width:100%;height:auto;border-radius:4px}
+.hero-figure::before,.hero-figure::after{content:"";position:absolute;width:104px;height:26px;z-index:2;
+  background:rgba(246,205,211,.82);border-left:1px dashed rgba(160,110,120,.4);border-right:1px dashed rgba(160,110,120,.4)}
+.hero-figure::before{top:-12px;left:26px;transform:rotate(-7deg)}
+.hero-figure::after{top:-12px;right:26px;transform:rotate(6deg);background:rgba(191,227,208,.85)}
+.hero-caption{font-family:var(--hand);font-size:19px;color:#a96a78;text-align:center;margin-top:8px}
+.scrap{position:absolute;z-index:3;background:#fffdf8;padding:6px 6px 16px;border-radius:5px;
+  box-shadow:0 9px 20px rgba(150,115,95,.24);width:148px}
+.scrap img{display:block;width:100%;height:104px;object-fit:cover;border-radius:3px}
+.scrap::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:64px;height:19px;background:rgba(247,232,189,.88);border-left:1px dashed rgba(160,130,90,.4);border-right:1px dashed rgba(160,130,90,.4)}
+.scrap-left{left:-8px;bottom:26px;transform:rotate(-7deg)}
+.scrap-right{right:-8px;top:34px;transform:rotate(6deg)}
+.door-photo{display:block;width:100%;height:158px;object-fit:cover;object-position:center 38%;
+  border-radius:70px 70px 10px 10px;border:3px solid rgba(255,255,255,.92);
+  box-shadow:0 5px 14px rgba(150,115,95,.18);margin:2px auto 12px}
+.collect .door-photo{object-position:center 30%}
+.sec-banner{position:relative;max-width:720px;margin:0 auto 18px;background:#fffdf8;padding:8px;
+  border-radius:10px;box-shadow:var(--shadow);transform:rotate(-.4deg);z-index:1}
+.sec-banner img{display:block;width:100%;height:190px;object-fit:cover;border-radius:6px}
+.sec-banner::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);z-index:2;
+  width:110px;height:23px;background:rgba(246,205,211,.82);border-left:1px dashed rgba(160,110,120,.4);border-right:1px dashed rgba(160,110,120,.4)}
+.sec-banner.mint::before{background:rgba(191,227,208,.85);transform:translateX(-50%) rotate(2deg)}
+.empty-photo{display:block;width:min(280px,78vw);height:150px;object-fit:cover;margin:0 auto 10px;
+  border:7px solid #fffdf8;border-radius:6px;box-shadow:var(--shadow);transform:rotate(-1.5deg)}
+@media (max-width:640px){
+  .hero-wrap{padding:14px 10px 6px}
+  .scrap{width:104px;padding-bottom:12px}
+  .scrap img{height:74px}
+  .scrap-left{left:-2px;bottom:8px}
+  .scrap-right{right:-2px;top:8px}
+  .door-photo{height:128px}
+  .sec-banner img{height:150px}
+}
 .doors{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px;margin:20px auto 0;position:relative;z-index:1}
 .door-card{position:relative;border:none;border-radius:18px 18px 12px 12px;padding:26px 14px 20px;text-align:center;
   box-shadow:var(--shadow);transition:transform .35s ease;color:var(--ink)}
@@ -223,88 +265,25 @@ audio.file-view{border:none;background:transparent}
     <div class="welcome" id="welcome" contenteditable="true" spellcheck="false" aria-label="欢迎语，可编辑"></div>
   </div>
 
-  <div class="house-scene" aria-hidden="true">
-    <svg class="house-svg" viewBox="0 0 400 340" role="img" aria-label="一栋薄荷绿墙、粉色屋顶的手绘小房子">
-      <!-- clouds -->
-      <g fill="#ffffff" opacity=".85">
-        <ellipse cx="62" cy="52" rx="34" ry="14"/><ellipse cx="86" cy="44" rx="24" ry="13"/>
-        <ellipse cx="338" cy="40" rx="30" ry="12"/><ellipse cx="358" cy="33" rx="20" ry="11"/>
-      </g>
-      <!-- chimney + smoke -->
-      <rect x="292" y="66" width="26" height="52" rx="4" fill="#e8c9c0" stroke="#c9a294" stroke-width="2"/>
-      <g class="smoke" fill="#ffffff">
-        <circle cx="305" cy="52" r="8"/><circle cx="314" cy="38" r="11"/><circle cx="326" cy="22" r="14"/>
-      </g>
-      <!-- roof -->
-      <path d="M78 138 L200 62 L322 138 L306 152 L200 88 L94 152 Z" fill="#f2b8c4" stroke="#d98fa0" stroke-width="2.5" stroke-linejoin="round"/>
-      <g stroke="#e29cae" stroke-width="2" fill="none" opacity=".8">
-        <path d="M112 128 Q200 84 288 128"/><path d="M132 112 Q200 76 268 112"/>
-      </g>
-      <!-- walls -->
-      <path d="M102 146 L298 146 L298 292 Q298 300 290 300 L110 300 Q102 300 102 292 Z" fill="#bfe3d0" stroke="#8fc7ab" stroke-width="2.5"/>
-      <g stroke="#a5d4ba" stroke-width="1.6" opacity=".7">
-        <path d="M102 190 H298"/><path d="M102 236 H298"/>
-      </g>
-      <!-- windows -->
-      <g>
-        <path d="M126 196 v-22 a17 17 0 0 1 34 0 v22 z" fill="#fdf3d7" stroke="#8fc7ab" stroke-width="2.5"/>
-        <path d="M143 160 v36 M126 182 h34" stroke="#8fc7ab" stroke-width="2"/>
-        <path d="M240 196 v-22 a17 17 0 0 1 34 0 v22 z" fill="#fbe9ec" stroke="#8fc7ab" stroke-width="2.5"/>
-        <path d="M257 160 v36 M240 182 h34" stroke="#8fc7ab" stroke-width="2"/>
-        <!-- tiny curtains -->
-        <path d="M128 168 q7 8 13 0 v14 q-6 6 -13 0 z" fill="#f6cdd3" opacity=".85"/>
-        <path d="M259 168 q7 8 13 0 v14 q-6 6 -13 0 z" fill="#cdbfd9" opacity=".8"/>
-      </g>
-      <!-- arched doorway (dark inside) -->
-      <path d="M172 300 v-58 a28 28 0 0 1 56 0 v58 z" fill="#7a6355"/>
-      <path d="M172 300 v-58 a28 28 0 0 1 56 0 v58 z" fill="url(#doorGlow)"/>
-      <defs><radialGradient id="doorGlow" cx=".5" cy=".75" r=".8">
-        <stop offset="0" stop-color="#f7e8bd" stop-opacity=".95"/><stop offset="1" stop-color="#f7e8bd" stop-opacity="0"/>
-      </radialGradient></defs>
-      <!-- half-open pink door -->
-      <g class="door-leaf">
-        <path d="M172 300 v-58 a28 28 0 0 1 34 -27 l0 85 z" fill="#f2b8c4" stroke="#d98fa0" stroke-width="2.5"/>
-        <rect x="180" y="238" width="18" height="24" rx="8" fill="none" stroke="#d98fa0" stroke-width="2"/>
-        <circle cx="202" cy="272" r="3.4" fill="#fff3d6" stroke="#c9a35c"/>
-      </g>
-      <!-- step + path -->
-      <rect x="162" y="300" width="76" height="9" rx="4" fill="#e9dcc8"/>
-      <!-- flowers & grass -->
-      <g stroke="#8fc7ab" stroke-width="2.4" stroke-linecap="round">
-        <path d="M70 308 q3 -14 8 -18 M84 308 q0 -12 -5 -18 M316 308 q3 -14 8 -18 M330 308 q0 -12 -5 -18"/>
-      </g>
-      <g>
-        <circle cx="80" cy="286" r="6" fill="#f6cdd3"/><circle cx="80" cy="286" r="2.4" fill="#f7e8bd"/>
-        <circle cx="326" cy="286" r="6" fill="#cdbfd9"/><circle cx="326" cy="286" r="2.4" fill="#fdf3d7"/>
-        <circle cx="118" cy="312" r="5" fill="#f7e8bd"/><circle cx="284" cy="312" r="5" fill="#f6cdd3"/>
-      </g>
-      <!-- pressed-plant sprigs -->
-      <g stroke="#a9c6a4" stroke-width="1.8" fill="#cfe6cf" opacity=".9">
-        <path d="M52 250 q-4 -34 6 -58" fill="none"/>
-        <ellipse cx="50" cy="228" rx="7" ry="4" transform="rotate(-40 50 228)"/>
-        <ellipse cx="58" cy="208" rx="7" ry="4" transform="rotate(30 58 208)"/>
-        <path d="M350 250 q4 -34 -6 -58" fill="none"/>
-        <ellipse cx="352" cy="228" rx="7" ry="4" transform="rotate(40 352 228)"/>
-        <ellipse cx="344" cy="208" rx="7" ry="4" transform="rotate(-30 344 208)"/>
-      </g>
-      <!-- stars -->
-      <g fill="#e8c87a" opacity=".85">
-        <path d="M96 66 l2.6 6 6 2.6 -6 2.6 -2.6 6 -2.6 -6 -6 -2.6 6 -2.6z"/>
-        <path d="M316 96 l2 4.6 4.6 2 -4.6 2 -2 4.6 -2 -4.6 -4.6 -2 4.6 -2z"/>
-      </g>
-    </svg>
+  <div class="hero-wrap">
+    <figure class="hero-figure">
+      <img src="assets/hero-house.jpg" alt="蕾丝花边框里薄荷绿墙、粉色屋顶的小房子">
+      <figcaption class="hero-caption">my little house ♡</figcaption>
+    </figure>
+    <div class="scrap scrap-left"><img src="assets/crayon-house.jpg" alt="蜡笔云朵里挂着的小房子手绘" loading="lazy"></div>
+    <div class="scrap scrap-right"><img src="assets/handwriting-tape.jpg" alt="粉色胶带贴着的手写字纸片" loading="lazy"></div>
     <div class="checker"></div>
   </div>
 
   <div class="doors">
     <button class="door-card record" onclick="go('diary')">
-      <div class="door-arch"></div>
+      <img class="door-photo" src="assets/pink-door.jpg" alt="手绘的半开粉色门和粉白棋盘格地面" loading="lazy">
       <p class="door-title">记录本</p>
       <div class="door-en">my diary</div>
       <p class="door-desc">只记录每天的心情<br>一两句话就好</p>
     </button>
     <button class="door-card collect" onclick="go('collect')">
-      <div class="door-arch"></div>
+      <img class="door-photo" src="assets/pink-binder.jpg" alt="粉色硫酸纸活页和蕾丝花纹" loading="lazy">
       <p class="door-title">收藏本</p>
       <div class="door-en">my collection</div>
       <p class="door-desc">收藏视频、网址和书<br>在下面写自己的感想</p>
@@ -328,6 +307,7 @@ audio.file-view{border:none;background:transparent}
     <div class="sec-en">Diary</div>
     <h2 class="sec-title">记录本</h2>
   </div>
+  <figure class="sec-banner"><img src="assets/pressed-diary.jpg" alt="摊开的日记本，左边是粉色纸上的压花植物" loading="lazy"></figure>
 
   <div class="paper-card">
     <div class="diary-date" id="diaryDateLabel"></div>
@@ -367,6 +347,7 @@ audio.file-view{border:none;background:transparent}
     <div class="sec-en mint">my little bookshelf</div>
     <h2 class="sec-title">收藏本</h2>
   </div>
+  <figure class="sec-banner mint"><img src="assets/collage.jpg" alt="手账拼贴：星星钥匙扣、闪光水面和手写字" loading="lazy"></figure>
   <div class="toolbar">
     <input class="search-box" id="searchBox" type="search" placeholder="搜一搜收藏过的东西……" oninput="renderShelf()">
     <div class="chips" id="catChips"></div>
@@ -580,7 +561,7 @@ function renderShelf(){
         +'<span class="cat">'+esc(c.cat)+'</span><span class="ttl">'+esc(c.title||"（还没起名字）")+"</span>"
         +(c.tags?'<span class="tags"># '+esc(c.tags.split(/[,，]/).map(s=>s.trim()).filter(Boolean).join(" # "))+"</span>":"")
         +'<span class="meta">'+d.getFullYear()+"."+(d.getMonth()+1)+"."+d.getDate()+" · "+c.blocks.length+" 块内容</span></button>"}).join("")
-    +(list.length?"":'<div class="empty-tip" style="grid-column:1/-1">这里还空空的，点左边的「新建一篇收藏」开始吧</div>');
+    +(list.length?"":'<div class="empty-tip" style="grid-column:1/-1"><img class="empty-photo" src="assets/pink-binder.jpg" alt="粉色活页手账" loading="lazy">这里还空空的，点左边的「新建一篇收藏」开始吧</div>');
 }
 function setCat(c){curCat=c;renderShelf()}
 function toggleSort(){sortNew=!sortNew;renderShelf()}

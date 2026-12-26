@@ -820,11 +820,12 @@ function pickMood(key){selMood=key;
   document.querySelectorAll(".mood-btn").forEach((b,i)=>b.classList.toggle("sel",MOODS[i].key===key))}
 function saveMood(){
   if(!selMood){toast("先选一个心情小脸吧");return}
+  if(data.deletedMoods)delete data.deletedMoods[editDate];
   data.moods[editDate]={level:selMood,note:document.getElementById("moodNote").value.trim(),photos:diaryPhotos.slice()};
   save();renderDiary();toast("贴好啦，今天的心情收进记录本了 ♡");
 }
 function deleteMood(){if(!confirm("把这一天的心情删掉吗？"))return;
-  delete data.moods[editDate];save();renderDiary();toast("删掉啦")}
+  delete data.moods[editDate];(data.deletedMoods=data.deletedMoods||{})[editDate]=Date.now();save();renderDiary();toast("删掉啦")}
 function moveMonth(n){calCursor.setMonth(calCursor.getMonth()+n);renderCal()}
 function renderCal(){
   const y=calCursor.getFullYear(),mo=calCursor.getMonth();
@@ -1041,7 +1042,7 @@ function deleteCollection(){
   const c=curCol();if(!c)return;
   if(!confirm("把这篇收藏整篇删掉吗？删了就找不回来啦。"))return;
   c.blocks.forEach(b=>{if(b.fileId)fileDel(b.fileId)});
-  data.collections=data.collections.filter(x=>x.id!==c.id);save();
+  data.collections=data.collections.filter(x=>x.id!==c.id);(data.deletedCols=data.deletedCols||{})[c.id]=Date.now();save();
   toast("删掉啦");go("collect");
 }
 
@@ -1238,15 +1239,45 @@ async function fetchRemote(){
   if(!payload||payload.app!=="half-universe"||!payload.data)throw new Error("bad payload");
   return payload;
 }
-async function applyRemote(payload){
+
+function mergeData(local,remote){
+  const out=JSON.parse(JSON.stringify(local));
+  out.moods=out.moods||{};out.collections=out.collections||[];out.diet=out.diet||{};
+  out.deletedMoods=Object.assign({},remote.deletedMoods||{},out.deletedMoods||{});
+  out.deletedCols=Object.assign({},remote.deletedCols||{},out.deletedCols||{});
+  for(const d of Object.keys(remote.moods||{})){
+    const r=remote.moods[d],l=out.moods[d];
+    if(!l){out.moods[d]=r;continue}
+    const score=x=>(x.note?x.note.length:0)+(x.photos?x.photos.length*50:0);
+    if(score(r)>score(l))out.moods[d]=r;
+    else if(r.photos&&r.photos.length&&!(l.photos&&l.photos.length))l.photos=r.photos;
+  }
+  for(const d of Object.keys(out.deletedMoods))delete out.moods[d];
+  const byId={};out.collections.forEach(c=>byId[c.id]=c);
+  for(const c of (remote.collections||[])){
+    const l=byId[c.id];
+    if(!l){out.collections.push(c);byId[c.id]=c}
+    else if((c.updated||0)>(l.updated||0)||(c.blocks||[]).length>(l.blocks||[]).length){
+      out.collections[out.collections.indexOf(l)]=c;byId[c.id]=c;
+    }
+  }
+  out.collections=out.collections.filter(c=>!out.deletedCols[c.id]);
+  for(const d of Object.keys(remote.diet||{}))if(!out.diet[d])out.diet[d]=remote.diet[d];
+  if(!out.welcome&&remote.welcome)out.welcome=remote.welcome;
+  out.updatedAt=Math.max(local.updatedAt||0,remote.updatedAt||0);
+  return ensureDiet(out);
+}
+async function mergeRemoteFiles(payload){
   const files=payload.files||{};
-  /* replace local files with remote set */
-  const db=await idb();
-  await new Promise((res,rej)=>{const tx=db.transaction("files","readwrite");
-    tx.objectStore("files").clear();tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
-  for(const id of Object.keys(files))await filePut(id,b64ToBlob(files[id].b64,files[id].mime));
+  for(const id of Object.keys(files)){
+    const existing=await fileGet(id).catch(()=>null);
+    if(!existing)await filePut(id,b64ToBlob(files[id].b64,files[id].mime));
+  }
+}
+async function applyRemote(payload){
+  await mergeRemoteFiles(payload);
   applyingRemote=true;
-  try{data=ensureDiet(payload.data);save()}finally{applyingRemote=false}
+  try{data=mergeData(data,payload.data);save()}finally{applyingRemote=false}
   initHomeWelcome();editDate=todayStr();calCursor=new Date();
   renderDiary();if(typeof renderShelf==="function")renderShelf();
   if(curView==="health")renderHealth();
@@ -1282,15 +1313,16 @@ async function pushSync(announce){
   if(syncBusy){syncPending=true;return}
   syncBusy=true;syncState="syncing";renderSync();
   try{
+    const remote0=await fetchRemote().catch(()=>null);
+    if(remote0)await applyRemote(remote0);
+    data.updatedAt=Date.now();
     let res=await putRemote();
     if(res==="conflict"){
       const remote=await fetchRemote();
-      if(remote&&(remote.data.updatedAt||0)>(data.updatedAt||0)){
-        await applyRemote(remote);toast("已同步最新内容 ♡");
-      }else{
-        res=await putRemote();
-        if(res!=="ok")throw new Error("conflict");
-      }
+      if(remote)await applyRemote(remote);
+      data.updatedAt=Date.now();
+      res=await putRemote();
+      if(res!=="ok")throw new Error("conflict");
     }
     syncDone(true,announce);
   }catch(e){syncDone(false,announce)}
@@ -1306,15 +1338,10 @@ async function syncNow(announce){
     if(!remote){
       syncBusy=false;await pushSync(announce);return;
     }
-    if((remote.data.updatedAt||0)>(data.updatedAt||0)){
-      await applyRemote(remote);
-      toast("已同步最新内容 ♡");
-      syncDone(true,announce);
-    }else if((data.updatedAt||0)>(remote.data.updatedAt||0)){
-      syncBusy=false;await pushSync(announce);return;
-    }else{
-      syncDone(true,announce);
-    }
+    const before=JSON.stringify(data);
+    await applyRemote(remote);
+    if(JSON.stringify(data)!==before)toast("已同步最新内容 ♡");
+    syncBusy=false;await pushSync(announce);return;
   }catch(e){syncDone(false,announce)}
   syncBusy=false;
   if(syncPending){syncPending=false;schedulePush()}

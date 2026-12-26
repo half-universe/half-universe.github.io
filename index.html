@@ -156,6 +156,13 @@ input,textarea,select{font-family:inherit;color:var(--ink)}
 .lace-edge{height:12px;margin:14px -6px 0;opacity:.8;
   background:radial-gradient(circle at 7px 0,transparent 5px,#f3e3d3 5.5px) 0 0/16px 12px repeat-x}
 /* ---------- diary ---------- */
+.diary-photos{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.diary-photo{position:relative;background:#fff;padding:6px 6px 18px;border-radius:4px;box-shadow:0 3px 8px rgba(160,120,100,.22);transform:rotate(-2deg)}
+.diary-photo:nth-child(even){transform:rotate(2deg)}
+.diary-photo img{width:110px;height:110px;object-fit:cover;display:block;border-radius:2px}
+.diary-photo button{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;border:none;background:#e58aa2;color:#fff;font-size:13px;line-height:1;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.recent-thumb{width:46px;height:46px;object-fit:cover;border-radius:8px;margin-left:auto;flex:none;box-shadow:0 2px 6px rgba(160,120,100,.25)}
+
 .diary-date{font-family:var(--hand);font-size:24px;color:#a96a78;text-align:center}
 .diary-q{text-align:center;font-family:var(--serif);font-size:18px;margin:2px 0 14px}
 .moods{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
@@ -509,6 +516,11 @@ body::before{display:none}
     <div class="moods" id="moodBtns"></div>
     <textarea class="note-area" id="moodNote" rows="2" maxlength="300"
       placeholder="一两句话就好，今天发生了什么，或者为什么是这个心情……"></textarea>
+    <div class="diary-photos" id="diaryPhotos"></div>
+    <div style="margin-top:10px;text-align:left">
+      <button class="btn small" onclick="document.getElementById('diaryPhotoInput').click()">📷 给这一天贴照片</button>
+      <input type="file" id="diaryPhotoInput" accept="image/*" multiple style="display:none" onchange="addDiaryPhotos(this)">
+    </div>
     <div class="row-between" style="margin-top:12px">
       <button class="btn small danger" id="moodDelete" onclick="deleteMood()" style="visibility:hidden">删掉这一天</button>
       <button class="btn solid" onclick="saveMood()">贴进记录本 ♡</button>
@@ -772,17 +784,43 @@ function renderDiary(){
   document.getElementById("diaryDateLabel").textContent=fmtDate(editDate);
   document.getElementById("diaryQ").textContent=editDate===todayStr()?"今天的心情怎么样？":"这一天的心情怎么样？";
   document.getElementById("moodNote").value=rec?rec.note||"":"";
+  diaryPhotos=rec&&rec.photos?rec.photos.slice():[];renderDiaryPhotos();
   document.getElementById("moodDelete").style.visibility=rec?"visible":"hidden";
   document.getElementById("moodBtns").innerHTML=MOODS.map(m=>
     '<button class="mood-btn'+(selMood===m.key?" sel":"")+'" style="color:'+m.color+'" onclick="pickMood(\''+m.key+'\')" aria-label="'+m.label+'">'
     +moodFaceSVG(m)+'<span style="color:var(--ink)">'+m.label+'</span></button>').join("");
   renderCal();renderStats();renderRecent();
 }
+
+let diaryPhotos=[];
+async function renderDiaryPhotos(){
+  const box=document.getElementById("diaryPhotos");if(!box)return;
+  box.innerHTML="";
+  for(const id of diaryPhotos){
+    const wrap=document.createElement("div");wrap.className="diary-photo";
+    const img=document.createElement("img");img.alt="日记照片";
+    const btn=document.createElement("button");btn.textContent="×";btn.setAttribute("aria-label","删掉这张照片");
+    btn.onclick=()=>{diaryPhotos=diaryPhotos.filter(x=>x!==id);renderDiaryPhotos()};
+    wrap.appendChild(img);wrap.appendChild(btn);box.appendChild(wrap);
+    try{const blob=await fileGet(id);if(blob)img.src=URL.createObjectURL(blob)}catch(e){}
+  }
+}
+async function addDiaryPhotos(input){
+  const files=Array.from(input.files||[]);input.value="";
+  for(const f of files){
+    if(!f.type.startsWith("image/"))continue;
+    const id=uid();let toStore=f;
+    if(f.type!=="image/gif"){try{toStore=await shrinkImage(f)}catch(e){}}
+    try{await filePut(id,toStore);diaryPhotos.push(id)}
+    catch(e){toast("照片没存进去，换张小一点的再试试");return}
+  }
+  renderDiaryPhotos();toast("照片贴上啦，记得点贴进记录本 ♡");
+}
 function pickMood(key){selMood=key;
   document.querySelectorAll(".mood-btn").forEach((b,i)=>b.classList.toggle("sel",MOODS[i].key===key))}
 function saveMood(){
   if(!selMood){toast("先选一个心情小脸吧");return}
-  data.moods[editDate]={level:selMood,note:document.getElementById("moodNote").value.trim()};
+  data.moods[editDate]={level:selMood,note:document.getElementById("moodNote").value.trim(),photos:diaryPhotos.slice()};
   save();renderDiary();toast("贴好啦，今天的心情收进记录本了 ♡");
 }
 function deleteMood(){if(!confirm("把这一天的心情删掉吗？"))return;
@@ -822,7 +860,11 @@ function renderRecent(){
     return '<div class="recent-item" onclick="editDay(\''+ds+'\')">'
       +'<div class="recent-dot" style="background:'+m.bg+'">'+moodFaceSVG(m,30)+"</div>"
       +'<div><div class="d">'+fmtDate(ds)+" · "+m.label+'</div>'
-      +(r.note?'<div class="t">'+esc(r.note)+"</div>":"")+"</div></div>"}).join("");
+      +(r.note?'<div class="t">'+esc(r.note)+"</div>":"")+"</div>"
+      +(r.photos&&r.photos.length?'<img class="recent-thumb" data-file="'+r.photos[0]+'" alt="">':"")+"</div>"}).join("");
+  box.querySelectorAll("img[data-file]").forEach(async img=>{
+    try{const blob=await fileGet(img.dataset.file);if(blob)img.src=URL.createObjectURL(blob)}catch(e){}
+  });
 }
 
 /* ============ health book ============ */

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>half universe · 我的小房子</title>
 <meta name="description" content="half universe —— 一半记录心情，一半收藏喜欢的东西。">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/hwmct@3.0.0/dist/%E6%B1%87%E6%96%87%E6%98%8E%E6%9C%9D%E4%BD%93/result.css">
 <style>
 @font-face{font-family:"Fusion Pixel";src:url("assets/fusion-pixel.woff2") format("woff2");font-display:swap}
 :root{
@@ -12,9 +13,9 @@
   --mint:#bfe3d0; --mint-deep:#8fc7ab; --mint-soft:#e6f4ec; --butter:#f7e8bd; --butter-soft:#fdf3d7;
   --lilac:#cdbfd9; --lilac-soft:#efe9f4; --ink:#6b5a52; --ink-soft:#9a8578; --line:#e9dcc8;
   --shadow:0 6px 18px rgba(160,120,100,.16),0 2px 5px rgba(160,120,100,.10);
-  --hand:"Fusion Pixel","PingFang SC",sans-serif;
-  --body:"Fusion Pixel","PingFang SC","Microsoft YaHei",sans-serif;
-  --serif:"Fusion Pixel","PingFang SC",sans-serif;
+  --hand:"Huiwen-mincho","汇文明朝体","Songti SC",serif;
+  --body:"Huiwen-mincho","汇文明朝体","Songti SC","PingFang SC",serif;
+  --serif:"Huiwen-mincho","汇文明朝体","Songti SC",serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -253,14 +254,6 @@ audio.file-view{border:none;background:transparent}
   .paper-card{padding:20px 14px}
 }
 
-/* ===== pixel style ===== */
-body{font-size:18px;-webkit-font-smoothing:none}
-*{border-radius:0!important}
-.btn,.home-link,.door-card,.card,.block,.home-note,.welcome{box-shadow:4px 4px 0 rgba(160,120,100,.25)!important;border-style:solid!important}
-.btn:active,.door-card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(160,120,100,.25)!important}
-.site-name{letter-spacing:2px}
-input,textarea,select{font-size:18px}
-img{image-rendering:auto}
 
 /* ===== one house, two doors ===== */
 .house-stage{position:relative;z-index:1;max-width:680px;margin:26px auto 0;padding:34px 6px 0}
@@ -333,6 +326,14 @@ img{image-rendering:auto}
   .hstar,.star-window svg,.chimney i{animation:none!important}
   .house-door .leaf{transition:none}
 }
+
+.catsan-wrap{position:absolute;right:6px;bottom:0;z-index:4;text-align:center;cursor:pointer;background:none;border:none;padding:0}
+.catsan-wrap img{width:72px;height:auto;image-rendering:pixelated;filter:drop-shadow(2px 3px 2px rgba(120,80,60,.25));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.catsan-bubble{position:absolute;right:52px;bottom:78px;width:max-content;max-width:150px;background:#fffdf8;border:1.5px solid var(--pink-deep);border-radius:14px;padding:5px 10px;font-family:var(--body);font-size:13.5px;color:#a96a78;box-shadow:0 3px 8px rgba(160,120,100,.18)}
+.catsan-name{font-family:var(--hand);font-size:14px;color:#a96a78;margin-top:-2px}
+@media (max-width:560px){.catsan-wrap img{width:56px}.catsan-bubble{right:40px;bottom:62px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.catsan-wrap img{animation:none}}
 </style>
 </head>
 <body>
@@ -382,6 +383,11 @@ img{image-rendering:auto}
         <ellipse cx="40" cy="42" rx="4" ry="3" fill="#4a3226"/>
         <ellipse cx="29" cy="86" rx="6" ry="4" fill="#8a5f45"/><ellipse cx="51" cy="86" rx="6" ry="4" fill="#8a5f45"/>
       </svg>
+      <button class="catsan-wrap" onclick="catsanTalk()" aria-label="Catsan">
+        <span class="catsan-bubble" id="catsanBubble">我在门口等你 ♡</span>
+        <img src="assets/catsan.webp" alt="Catsan">
+        <div class="catsan-name">Catsan</div>
+      </button>
     </div>
     <div class="ground"></div>
   </div>

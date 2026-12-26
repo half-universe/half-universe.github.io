@@ -11,9 +11,9 @@
   --mint:#bfe3d0; --mint-deep:#8fc7ab; --mint-soft:#e6f4ec; --butter:#f7e8bd; --butter-soft:#fdf3d7;
   --lilac:#cdbfd9; --lilac-soft:#efe9f4; --ink:#6b5a52; --ink-soft:#9a8578; --line:#e9dcc8;
   --shadow:0 6px 18px rgba(160,120,100,.16),0 2px 5px rgba(160,120,100,.10);
-  --hand:"Segoe Script","Bradley Hand","Comic Sans MS","Snell Roundhand",cursive;
+  --hand:"Snell Roundhand","Bradley Hand","Segoe Script","Apple Chancery",cursive;
   --body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  --serif:"Songti SC","STSong","SimSun",serif;
+  --serif:"STKaiti","Kaiti SC","KaiTi","Songti SC",serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -56,7 +56,7 @@ input,textarea,select{font-family:inherit;color:var(--ink)}
 .site-name{font-family:var(--hand);font-size:clamp(38px,9vw,58px);margin:0;color:#8a6d5c;letter-spacing:1px;line-height:1.15}
 .site-sub{font-family:var(--serif);letter-spacing:.35em;font-size:13px;color:var(--ink-soft);margin:6px 0 0;text-indent:.35em}
 .welcome{margin:14px auto 0;max-width:520px;font-family:var(--serif);font-size:16px;color:var(--ink);
-  background:rgba(255,253,246,.7);border:1.5px dashed var(--pink-deep);border-radius:14px;padding:8px 16px;outline:none}
+  background:transparent;border:none;padding:4px 16px;outline:none}
 .welcome:focus{border-color:var(--mint-deep);background:#fff}
 .welcome-hint{font-size:12px;color:var(--ink-soft);margin-top:5px}
 .house-scene{position:relative;z-index:1;text-align:center;margin:6px auto 0;max-width:460px}
@@ -221,7 +221,6 @@ audio.file-view{border:none;background:transparent}
     <h1 class="site-name">half universe</h1>
     <p class="site-sub">我 的 小 房 子</p>
     <div class="welcome" id="welcome" contenteditable="true" spellcheck="false" aria-label="欢迎语，可编辑"></div>
-    <div class="welcome-hint">↑ 这句话可以点着改，改完会自动保存</div>
   </div>
 
   <div class="house-scene" aria-hidden="true">
@@ -313,9 +312,6 @@ audio.file-view{border:none;background:transparent}
   </div>
 
   <div class="home-note">
-    <b style="font-family:var(--serif)">关于这个小房子</b><br>
-    你写的东西都保存在<b>这台设备的这个浏览器里</b>，不会上传到任何地方，别人打开这个网址也看不到你的记录。
-    换手机或清理浏览器之前，记得先导出一份备份，再在新设备上导入，就能把小房子搬过去。
     <div class="backup-row">
       <button class="btn mint" onclick="exportBackup()">导出全部数据备份</button>
       <button class="btn" onclick="document.getElementById('importFile').click()">导入备份</button>

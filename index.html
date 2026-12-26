@@ -6,14 +6,15 @@
 <title>half universe · 我的小房子</title>
 <meta name="description" content="half universe —— 一半记录心情，一半收藏喜欢的东西。">
 <style>
+@font-face{font-family:"Fusion Pixel";src:url("assets/fusion-pixel.woff2") format("woff2");font-display:swap}
 :root{
   --cream:#fdf8ee; --paper:#fffdf6; --pink:#f6cdd3; --pink-deep:#e8a7b4; --pink-soft:#fbe9ec;
   --mint:#bfe3d0; --mint-deep:#8fc7ab; --mint-soft:#e6f4ec; --butter:#f7e8bd; --butter-soft:#fdf3d7;
   --lilac:#cdbfd9; --lilac-soft:#efe9f4; --ink:#6b5a52; --ink-soft:#9a8578; --line:#e9dcc8;
   --shadow:0 6px 18px rgba(160,120,100,.16),0 2px 5px rgba(160,120,100,.10);
-  --hand:"Snell Roundhand","Bradley Hand","Segoe Script","Apple Chancery",cursive;
-  --body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  --serif:"STKaiti","Kaiti SC","KaiTi","Songti SC",serif;
+  --hand:"Fusion Pixel","PingFang SC",sans-serif;
+  --body:"Fusion Pixel","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Fusion Pixel","PingFang SC",sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -251,6 +252,15 @@ audio.file-view{border:none;background:transparent}
   iframe.file-view{height:380px}
   .paper-card{padding:20px 14px}
 }
+
+/* ===== pixel style ===== */
+body{font-size:18px;-webkit-font-smoothing:none}
+*{border-radius:0!important}
+.btn,.home-link,.door-card,.card,.block,.home-note,.welcome{box-shadow:4px 4px 0 rgba(160,120,100,.25)!important;border-style:solid!important}
+.btn:active,.door-card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(160,120,100,.25)!important}
+.site-name{letter-spacing:2px}
+input,textarea,select{font-size:18px}
+img{image-rendering:auto}
 </style>
 </head>
 <body>

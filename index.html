@@ -392,6 +392,11 @@ body::before{display:none}
   75%{transform:translate3d(var(--sway,26px),82vh,0) rotate(330deg)}
   100%{transform:translate3d(calc(var(--sway,26px) * -0.4),112vh,0) rotate(430deg)}}
 @media (prefers-reduced-motion:reduce){.leaves{display:none}.leaf{animation:none}}
+
+.sync-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:12px;font-family:var(--body);font-size:14px;color:#a96a78}
+.sync-row .btn{padding:6px 14px;font-size:13.5px}
+.sync-status{cursor:default}
+.sync-status.fail{cursor:pointer;text-decoration:underline dotted}
 </style>
 </head>
 <body>
@@ -428,6 +433,7 @@ body::before{display:none}
       <button class="btn" onclick="document.getElementById('importFile').click()">导入备份</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importBackup(this)">
     </div>
+    <div class="sync-row" id="syncRow"></div>
   </div>
   <p class="foot">half of me, half of the universe ♡</p>
 </section>
@@ -543,7 +549,7 @@ function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMont
 function loadData(){
   try{const raw=localStorage.getItem(LS_KEY);if(raw){const d=JSON.parse(raw);if(d&&d.moods&&d.collections)return d}}catch(e){}
   const t=todayStr();
-  const seed={welcome:"欢迎来到我的小房子，一半留给心情，一半留给喜欢的东西。",
+  const seed={updatedAt:0,welcome:"欢迎来到我的小房子，一半留给心情，一半留给喜欢的东西。",
     moods:{},collections:[
       {id:uid(),title:"示例：把喜欢的舞台贴在这里",cat:"影视",tags:"示例,可以删掉",created:Date.now(),updated:Date.now(),
        blocks:[
@@ -561,7 +567,11 @@ function loadData(){
   localStorage.setItem(LS_KEY,JSON.stringify(seed));
   return seed;
 }
-function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(data))}catch(e){toast("保存空间不够了，先导出备份再删一些大文件吧")}}
+let applyingRemote=false;
+function save(){
+  if(!applyingRemote){data.updatedAt=Date.now();schedulePush()}
+  try{localStorage.setItem(LS_KEY,JSON.stringify(data))}catch(e){toast("保存空间不够了，先导出备份再删一些大文件吧")}
+}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 let toastTimer=null;
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
@@ -872,11 +882,155 @@ async function fillFileSlot(b){
     +'<span><span class="lt">'+esc(b.name||"文件")+'</span><br><span class="lu">点这里下载打开</span></span></a>';
 }
 
+
+/* ============ cloud sync (GitHub private repo) ============ */
+const SYNC_TOKEN_KEY="hu_sync_token";
+const SYNC_API="https://api.github.com/repos/half-universe/half-universe-data/contents/data.json";
+let syncSha=null,syncTimer=null,syncBusy=false,syncPending=false,syncState="idle",syncLastAt=null;
+function syncToken(){try{return localStorage.getItem(SYNC_TOKEN_KEY)||""}catch(e){return""}}
+function renderSync(){
+  const box=document.getElementById("syncRow");if(!box)return;
+  if(!syncToken()){
+    box.innerHTML='<button class="btn mint" onclick="setupSync()">设置云同步</button>';
+    return;
+  }
+  let label="☁ 云同步";
+  if(syncState==="syncing")label="☁ 同步中…";
+  else if(syncState==="ok"&&syncLastAt)label="☁ 已同步 "+new Date(syncLastAt).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"});
+  else if(syncState==="fail")label="☁ 同步失败，点这里重试";
+  box.innerHTML='<span class="sync-status'+(syncState==="fail"?" fail":"")+'"'+(syncState==="fail"?' onclick="syncNow(true)"':"")+'>'+label+'</span>'
+    +'<button class="btn" onclick="setupSync()">重新设置</button>';
+}
+function setupSync(){
+  const t=prompt("把云同步钥匙（GitHub token）粘贴进来，每台设备只需要设置一次：");
+  if(t===null)return;
+  const v=t.trim();
+  if(!v){toast("没有填，云同步还没设置");return}
+  try{localStorage.setItem(SYNC_TOKEN_KEY,v)}catch(e){}
+  syncSha=null;renderSync();syncNow(true);
+}
+function schedulePush(){
+  if(!syncToken()||applyingRemote)return;
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>pushSync(false),2500);
+}
+function bytesToB64(bytes){
+  let bin="";const CH=0x8000;
+  for(let i=0;i<bytes.length;i+=CH)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+  return btoa(bin);
+}
+function b64ToBytes(b64){
+  const bin=atob(String(b64).replace(/\s/g,"")),arr=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return arr;
+}
+function syncHeaders(raw){
+  return {"Authorization":"Bearer "+syncToken(),
+    "Accept":raw?"application/vnd.github.raw+json":"application/vnd.github+json",
+    "X-GitHub-Api-Version":"2022-11-28"};
+}
+async function fetchRemote(){
+  const r=await fetch(SYNC_API,{headers:syncHeaders(false),cache:"no-store"});
+  if(r.status===404)return null;
+  if(!r.ok)throw new Error("http "+r.status);
+  const meta=await r.json();syncSha=meta.sha||null;
+  let text;
+  if(meta.content){text=new TextDecoder().decode(b64ToBytes(meta.content))}
+  else{ /* file over 1MB: contents API omits content, fetch raw */
+    const rr=await fetch(SYNC_API,{headers:syncHeaders(true),cache:"no-store"});
+    if(!rr.ok)throw new Error("http "+rr.status);
+    text=await rr.text();
+  }
+  const payload=JSON.parse(text);
+  if(!payload||payload.app!=="half-universe"||!payload.data)throw new Error("bad payload");
+  return payload;
+}
+async function applyRemote(payload){
+  const files=payload.files||{};
+  /* replace local files with remote set */
+  const db=await idb();
+  await new Promise((res,rej)=>{const tx=db.transaction("files","readwrite");
+    tx.objectStore("files").clear();tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
+  for(const id of Object.keys(files))await filePut(id,b64ToBlob(files[id].b64,files[id].mime));
+  applyingRemote=true;
+  try{data=payload.data;save()}finally{applyingRemote=false}
+  initHomeWelcome();editDate=todayStr();calCursor=new Date();
+  renderDiary();if(typeof renderShelf==="function")renderShelf();
+  if(curView==="editor"){if(curCol())openCollection(curColId);else go("home")}
+}
+async function buildPayload(){
+  const files=await fileAll(),packed={};
+  for(const id of Object.keys(files))packed[id]={mime:files[id].type,b64:await blobToB64(files[id])};
+  return {app:"half-universe",version:1,exportedAt:new Date().toISOString(),data:data,files:packed};
+}
+async function putRemote(){
+  const payload=await buildPayload();
+  const json=JSON.stringify(payload);
+  if(json.length>40*1024*1024)throw new Error("too big");
+  const body={message:"sync "+new Date().toISOString(),
+    content:bytesToB64(new TextEncoder().encode(json))};
+  if(syncSha)body.sha=syncSha;
+  const r=await fetch(SYNC_API,{method:"PUT",
+    headers:Object.assign({"Content-Type":"application/json"},syncHeaders(false)),
+    body:JSON.stringify(body)});
+  if(r.status===409||r.status===422)return "conflict";
+  if(!r.ok)throw new Error("http "+r.status);
+  const j=await r.json();if(j&&j.content&&j.content.sha)syncSha=j.content.sha;
+  return "ok";
+}
+function syncDone(ok,announce){
+  syncState=ok?"ok":"fail";if(ok)syncLastAt=Date.now();
+  renderSync();
+  if(!ok&&announce)toast("云同步没成功，本地内容还在，检查一下钥匙或网络再重试");
+}
+async function pushSync(announce){
+  if(!syncToken())return;
+  if(syncBusy){syncPending=true;return}
+  syncBusy=true;syncState="syncing";renderSync();
+  try{
+    let res=await putRemote();
+    if(res==="conflict"){
+      const remote=await fetchRemote();
+      if(remote&&(remote.data.updatedAt||0)>(data.updatedAt||0)){
+        await applyRemote(remote);toast("已同步最新内容 ♡");
+      }else{
+        res=await putRemote();
+        if(res!=="ok")throw new Error("conflict");
+      }
+    }
+    syncDone(true,announce);
+  }catch(e){syncDone(false,announce)}
+  syncBusy=false;
+  if(syncPending){syncPending=false;schedulePush()}
+}
+async function syncNow(announce){
+  if(!syncToken()){renderSync();return}
+  if(syncBusy){syncPending=true;return}
+  syncBusy=true;syncState="syncing";renderSync();
+  try{
+    const remote=await fetchRemote();
+    if(!remote){
+      syncBusy=false;await pushSync(announce);return;
+    }
+    if((remote.data.updatedAt||0)>(data.updatedAt||0)){
+      await applyRemote(remote);
+      toast("已同步最新内容 ♡");
+      syncDone(true,announce);
+    }else if((data.updatedAt||0)>(remote.data.updatedAt||0)){
+      syncBusy=false;await pushSync(announce);return;
+    }else{
+      syncDone(true,announce);
+    }
+  }catch(e){syncDone(false,announce)}
+  syncBusy=false;
+  if(syncPending){syncPending=false;schedulePush()}
+}
+window.addEventListener("online",()=>{if(syncToken()&&syncState==="fail")syncNow(false)});
+
 /* ============ backup ============ */
 function blobToB64(blob){return new Promise((res,rej)=>{const r=new FileReader();
   r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=rej;r.readAsDataURL(blob)})}
-function b64ToBlob(b64,mime){const bin=atob(b64),arr=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime||""})}
+function b64ToBlob(b64,mime){return new Blob([b64ToBytes(b64)],{type:mime||""})}
 async function exportBackup(){
   toast("正在打包你的小房子……");
   try{
@@ -909,6 +1063,8 @@ function initHomeWelcome(){document.getElementById("welcome").textContent=data.w
 /* ============ init ============ */
 initHome();
 renderDiary();
+renderSync();
+if(syncToken())syncNow(false);
 </script>
 </body>
 </html>

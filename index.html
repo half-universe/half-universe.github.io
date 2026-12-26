@@ -381,7 +381,7 @@ body::before{display:none}
   cursor:pointer;-webkit-tap-highlight-color:transparent}
 .catsan-hot .catsan-bubble{left:50%;right:auto;bottom:calc(100% + 8px);
   transform:translateX(-50%);pointer-events:none;
-  font-size:clamp(11px,2.6vw,13.5px);padding:3px 9px;white-space:nowrap}
+  font-size:clamp(11px,2.6vw,13.5px);padding:4px 10px;white-space:normal;width:max-content;max-width:180px;text-align:center;line-height:1.35}
 .catsan-hot .catsan-bubble::after{content:"";position:absolute;left:50%;top:100%;
   transform:translateX(-50%);border:6px solid transparent;border-top-color:#fffdf8;border-bottom:none}
 @media (max-width:560px){
@@ -1312,8 +1312,54 @@ async function importBackup(input){
 }
 function initHomeWelcome(){document.getElementById("welcome").textContent=data.welcome||""}
 
+
+/* ============ Catsan daily Korean ============ */
+const KOREAN_DAILY=[
+["오늘도 수고했어","今天也辛苦了"],
+["무대가 너무 좋아","太喜欢这个舞台了"],
+["태산아, 응원해","Taesan啊，我为你应援"],
+["노래가 좋아","这首歌真好听"],
+["오늘도 행복해","今天也很幸福"],
+["조금만 쉬자","稍微休息一下吧"],
+["밥 먹었어?","吃饭了吗？"],
+["잘 자, 좋은 꿈 꿔","晚安，做个好梦"],
+["내일도 화이팅","明天也加油"],
+["네 목소리가 좋아","喜欢你的声音"],
+["춤이 멋있어","舞蹈好帅"],
+["천천히 해도 돼","慢慢来也可以"],
+["오늘 날씨 좋다","今天天气真好"],
+["커피 마실래?","要喝咖啡吗？"],
+["집에 가고 싶어","想回家"],
+["괜찮아, 잘하고 있어","没关系，你做得很好"],
+["웃는 얼굴이 예뻐","笑起来的样子真好看"],
+["다시 보고 싶어","想再看一遍"],
+["마음이 따뜻해","心里暖暖的"],
+["조금씩 배우자","一点点学吧"],
+["우리는 할 수 있어","我们能做到的"]
+];
+let catsanShowMeaning=false;
+function todaysKorean(){
+  const d=new Date();const day=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+  return KOREAN_DAILY[day%KOREAN_DAILY.length];
+}
+function initCatsanBubble(){
+  const b=document.getElementById("catsanBubble");if(!b)return;
+  b.textContent=todaysKorean()[0]+" ♡";
+}
+function catsanTalk(){
+  const b=document.getElementById("catsanBubble");if(!b)return;
+  const pair=todaysKorean();
+  catsanShowMeaning=!catsanShowMeaning;
+  b.textContent=catsanShowMeaning?pair[1]:pair[0]+" ♡";
+  try{
+    const u=new SpeechSynthesisUtterance(pair[0]);u.lang="ko-KR";u.rate=0.85;
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){}
+}
+
 /* ============ init ============ */
 initHome();
+initCatsanBubble();
 renderDiary();
 renderSync();
 if(syncToken())syncNow(false);

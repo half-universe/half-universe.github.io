@@ -1352,14 +1352,19 @@ function catsanTalk(){
   catsanShowMeaning=!catsanShowMeaning;
   b.textContent=catsanShowMeaning?pair[1]:pair[0]+" ♡";
   try{
-    const u=new SpeechSynthesisUtterance(pair[0]);u.lang="ko-KR";u.rate=0.85;
-    speechSynthesis.cancel();speechSynthesis.speak(u);
+    const u=new SpeechSynthesisUtterance(pair[0]);
+    u.lang="ko-KR";u.rate=0.85;u.volume=1;
+    const vs=speechSynthesis.getVoices();
+    const kv=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith("ko"));
+    if(kv)u.voice=kv;
+    speechSynthesis.resume();
+    speechSynthesis.speak(u);
   }catch(e){}
 }
 
 /* ============ init ============ */
 initHome();
-initCatsanBubble();
+initCatsanBubble();try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
 renderDiary();
 renderSync();
 if(syncToken())syncNow(false);

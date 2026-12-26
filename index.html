@@ -387,7 +387,7 @@ audio.file-view{border:none;background:transparent}
     <input class="ed-title" id="edTitle" placeholder="给这篇收藏起个名字" oninput="edField('title',this.value)">
     <div class="ed-meta">
       <select id="edCat" onchange="edField('cat',this.value)">
-        <option>影视</option><option>学习</option><option>书籍</option><option>灵感</option><option>其他</option>
+        <option>舞台</option><option>影视</option><option>学习</option><option>书籍</option><option>灵感</option><option>其他</option>
       </select>
       <input id="edTags" placeholder="标签，逗号隔开" oninput="edField('tags',this.value)">
     </div>
@@ -424,7 +424,7 @@ const MOODS=[
   {key:"low",  label:"有点低落",color:"#b3a6cc",bg:"#efe9f4",face:"︵",mouth:"M15 27 Q20 23 25 27",eyes:"M13 15 l5 2 M27 15 l-5 2"},
   {key:"sad",  label:"很难过",color:"#9db4c8",bg:"#e9eff4",face:"︵",mouth:"M14 28 Q20 22 26 28",eyes:"M12 14 l6 3 M28 14 l-6 3"}
 ];
-const CATS=["全部","影视","学习","书籍","灵感","其他"];
+const CATS=["全部","舞台","影视","学习","书籍","灵感","其他"];
 const BOOK_COLORS=["#fbe9ec","#e6f4ec","#fdf3d7","#efe9f4","#f6e3da","#e9eff4"];
 let data=loadData();
 let curView="home", editDate=todayStr(), selMood=null, calCursor=new Date(), curCat="全部", sortNew=true, curColId=null;
@@ -630,17 +630,32 @@ function addBlock(type,extra){
   const els=document.querySelectorAll("#blocks .block");
   if(els.length)els[els.length-1].scrollIntoView({behavior:"smooth",block:"center"});
 }
+function extractUrl(raw){
+  const s=(raw||"").trim();
+  const m=s.match(/https?:\/\/[^\s【】<>\"']+/i);
+  let u=m?m[0]:s.replace(/\s+/g,"");
+  u=u.replace(/[，。；、）】]+$/,"");
+  if(!/^https?:\/\//i.test(u))u="https://"+u;
+  const t=s.match(/【([^】]+)】/);
+  return{url:u,title:t?t[1].trim():""};
+}
 function addVideoBlock(){
-  const url=prompt("把 B站 或 YouTube 的视频链接粘贴进来：");
-  if(!url)return;
-  if(!parseVideo(url)){toast("这个链接我认不出来，试试 B站 或 YouTube 的分享链接");return}
-  addBlock("video",{url:url.trim()});addBlockSilentText();
+  const raw=prompt("把 B站 或 YouTube 的视频链接粘贴进来（整段分享文字也可以）：");
+  if(!raw)return;
+  const x=extractUrl(raw);
+  if(parseVideo(raw)){addBlock("video",{url:x.url});addBlockSilentText();return}
+  if(/b23\.tv\//i.test(x.url)){
+    addBlock("link",{url:x.url,title:x.title||"B站视频"});addBlockSilentText();
+    toast("这是 B站短链接，先做成卡片啦，点开就能看。想在页面里直接播放，就粘 bilibili.com/video/BV 开头的那种链接");
+    return;
+  }
+  toast("这个链接我认不出来，试试 B站 或 YouTube 的分享链接");
 }
 function addLinkBlock(){
-  const url=prompt("把网址粘贴进来：");
-  if(!url)return;
-  let u=url.trim();if(!/^https?:\/\//i.test(u))u="https://"+u;
-  addBlock("link",{url:u,title:""});addBlockSilentText();
+  const raw=prompt("把网址粘贴进来（整段分享文字也可以，我会自己挑出链接）：");
+  if(!raw)return;
+  const x=extractUrl(raw);
+  addBlock("link",{url:x.url,title:x.title});addBlockSilentText();
 }
 function addBlockSilentText(){const c=curCol();c.blocks.push({id:uid(),type:"text",text:""});touch();renderBlocks()}
 async function addFileBlock(input){

@@ -427,7 +427,6 @@ body::before{display:none}
 .meal-main{flex:1;min-width:0}
 .meal-name{font-family:var(--serif);font-size:17px;letter-spacing:.15em}
 .meal-text{font-size:14.5px;color:var(--ink-soft);white-space:pre-wrap;word-break:break-word}
-.meal-kcal{font-size:13px;color:#a96a78}
 .meal-plus{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--pink-deep);
   color:#a96a78;font-size:20px;display:flex;align-items:center;justify-content:center;background:#fff}
 .meal-form{background:var(--pink-soft);border-radius:14px;padding:14px;margin:-4px 0 14px}
@@ -459,6 +458,170 @@ body::before{display:none}
 .sync-row .btn{padding:6px 14px;font-size:13.5px}
 .sync-status{cursor:default}
 .sync-status.fail{cursor:pointer;text-decoration:underline dotted}
+
+/* ===== diary & collection inner pages: watercolor paper ===== */
+/* soft wash panel behind each inner page, echoing the house illustration */
+#view-diary,#view-collect,#view-editor{position:relative;isolation:isolate}
+#view-diary::before,#view-collect::before,#view-editor::before{content:"";position:absolute;
+  inset:-14px -16px -30px;border-radius:34px;z-index:0;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),inset 0 0 60px rgba(255,255,255,.45)}
+#view-diary::before{background:
+  radial-gradient(ellipse 70% 34% at 12% 4%,rgba(246,205,211,.75),transparent 70%),
+  radial-gradient(ellipse 60% 30% at 92% 30%,rgba(251,233,236,.9),transparent 72%),
+  radial-gradient(ellipse 75% 36% at 20% 96%,rgba(247,232,189,.55),transparent 72%),
+  repeating-linear-gradient(0deg,rgba(190,150,130,.035) 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(90deg,rgba(190,150,130,.028) 0 1px,transparent 1px 4px),
+  linear-gradient(180deg,#fdf1ec,#fdf6e9 55%,#fdf3ea)}
+#view-collect::before,#view-editor::before{background:
+  radial-gradient(ellipse 70% 34% at 88% 4%,rgba(191,227,208,.8),transparent 70%),
+  radial-gradient(ellipse 60% 30% at 6% 34%,rgba(230,244,236,.95),transparent 72%),
+  radial-gradient(ellipse 75% 36% at 84% 97%,rgba(247,232,189,.5),transparent 72%),
+  repeating-linear-gradient(0deg,rgba(130,160,140,.035) 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(90deg,rgba(130,160,140,.028) 0 1px,transparent 1px 4px),
+  linear-gradient(180deg,#eef6ee,#fdf6e9 55%,#f2f7ec)}
+/* pressed-flower / star corners */
+#view-diary::after{content:"❀";position:absolute;top:6px;right:10px;z-index:0;pointer-events:none;
+  font-size:44px;line-height:1;color:rgba(232,167,180,.5);transform:rotate(18deg)}
+#view-collect::after,#view-editor::after{content:"★";position:absolute;top:8px;right:14px;z-index:0;pointer-events:none;
+  font-size:30px;line-height:1;color:rgba(238,194,94,.55);transform:rotate(14deg)}
+#view-diary .foot,#view-collect .foot,#view-editor .foot{position:relative;z-index:1}
+#view-diary .home-link{border-color:var(--pink-deep)}
+#view-collect .home-link,#view-editor .home-link{border-color:var(--mint-deep);color:#5d8a71}
+#view-collect .home-link:hover,#view-editor .home-link:hover{background:var(--mint-soft)}
+
+/* section headers with a handwritten subtitle */
+#view-diary .sec-en{font-size:30px;color:#dd93a3;letter-spacing:.04em}
+#view-collect .sec-en{font-size:27px;color:#7aab8e;letter-spacing:.03em}
+#view-diary .sec-title,#view-collect .sec-title{color:#7a4a35}
+#view-diary .sec-head::after{content:"把平常的日子，温柔地留下来 ♡";display:block;margin-top:6px;
+  font-family:var(--serif);font-size:14.5px;color:var(--ink-soft);letter-spacing:.12em}
+#view-collect .sec-head::after{content:"把喜欢的，都收进这里 ♡";display:block;margin-top:6px;
+  font-family:var(--serif);font-size:14.5px;color:var(--ink-soft);letter-spacing:.12em}
+#view-diary .sec-head::before{content:"✿";position:absolute;left:6%;top:16px;font-size:22px;
+  color:rgba(232,167,180,.65);transform:rotate(-14deg);pointer-events:none}
+#view-collect .sec-head::before{content:"❀";position:absolute;left:6%;top:16px;font-size:22px;
+  color:rgba(143,199,171,.7);transform:rotate(-14deg);pointer-events:none}
+
+/* banner photos as taped polaroids with a lace scallop edge */
+#view-diary .sec-banner,#view-collect .sec-banner{padding:9px 9px 20px;border-radius:6px;
+  box-shadow:0 12px 26px rgba(150,115,95,.20)}
+#view-diary .sec-banner{transform:rotate(-.8deg)}
+#view-collect .sec-banner{transform:rotate(.7deg)}
+#view-diary .sec-banner img,#view-collect .sec-banner img{border-radius:3px}
+#view-diary .sec-banner::after,#view-collect .sec-banner::after{content:"";position:absolute;
+  left:10px;right:10px;bottom:5px;height:10px;opacity:.75;pointer-events:none;
+  background:radial-gradient(circle at 6px 0,transparent 4.5px,#f3e3d3 5px) 0 0/14px 10px repeat-x}
+
+/* paper cards: translucent sheet, stitched inner edge, dotted tape */
+#view-diary .paper-card{background:linear-gradient(180deg,rgba(255,253,248,.94),rgba(255,248,244,.9));
+  border-color:#f0d9d4;border-radius:20px;
+  box-shadow:0 10px 24px rgba(180,130,120,.14),inset 0 0 0 5px rgba(255,255,255,.5),inset 0 0 0 6.5px rgba(246,205,211,.55)}
+#view-diary .paper-card::before{background:
+  radial-gradient(circle,rgba(255,255,255,.85) 1.6px,transparent 1.8px) 0 0/11px 11px,
+  rgba(246,205,211,.8)}
+#view-diary .paper-card.mint-tape::before{background:
+  radial-gradient(circle,rgba(255,255,255,.85) 1.6px,transparent 1.8px) 0 0/11px 11px,
+  rgba(191,227,208,.85)}
+#view-editor .paper-card{background:linear-gradient(180deg,rgba(255,253,248,.95),rgba(246,250,244,.92));
+  border-color:#d8e8dc;border-radius:20px;
+  box-shadow:0 10px 24px rgba(120,150,130,.15),inset 0 0 0 5px rgba(255,255,255,.5),inset 0 0 0 6.5px rgba(191,227,208,.6)}
+#view-editor .paper-card::before{background:
+  radial-gradient(circle,rgba(255,255,255,.85) 1.6px,transparent 1.8px) 0 0/11px 11px,
+  rgba(191,227,208,.85)}
+
+/* diary writing area */
+#view-diary .diary-date{color:#c07a8a;letter-spacing:.06em}
+#view-diary .diary-q{color:#7a4a35}
+#view-diary .mood-btn{background:rgba(255,255,255,.82);border-radius:18px;
+  box-shadow:0 4px 10px rgba(180,130,120,.12),inset 0 0 0 1px rgba(240,217,212,.8)}
+#view-diary .mood-btn.sel{background:#fff;box-shadow:0 8px 16px rgba(180,130,120,.2)}
+#view-diary .note-area{margin-top:14px;padding:6px 12px;border-radius:12px;
+  background-color:rgba(255,255,255,.55);
+  background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(238,205,205,.75) 31px 32px)}
+#view-diary .diary-photo{padding:7px 7px 22px;border-radius:3px;margin:4px 2px;
+  box-shadow:0 6px 14px rgba(160,120,100,.24)}
+#view-diary .diary-photo:nth-child(3n){transform:rotate(-3.5deg)}
+#view-diary .diary-photo::before{content:"";position:absolute;top:-9px;left:50%;z-index:2;
+  transform:translateX(-50%) rotate(-4deg);width:56px;height:17px;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.9) 1.5px,transparent 1.7px) 0 0/10px 10px,rgba(246,205,211,.85);
+  border-left:1px dashed rgba(160,110,120,.4);border-right:1px dashed rgba(160,110,120,.4)}
+#view-diary .recent-thumb{border:4px solid #fff;border-radius:3px;transform:rotate(2.5deg);
+  box-shadow:0 4px 10px rgba(160,120,100,.25)}
+
+/* calendar: mood colour blocks on a paper sheet */
+#view-diary .cal-head b{color:#7a4a35}
+#view-diary .cal-nav{border-color:#eecdd2;color:#c07a8a;background:rgba(255,255,255,.85);
+  box-shadow:0 3px 7px rgba(180,130,120,.14)}
+#view-diary .cal-nav:hover{background:var(--pink-soft)}
+#view-diary .cal-grid{gap:6px}
+#view-diary .cal-wd{color:#c07a8a;letter-spacing:.1em}
+#view-diary .cal-wd:first-child,#view-diary .cal-wd:nth-child(7){color:#dd93a3}
+#view-diary .cal-day{border-radius:11px;background:rgba(255,255,255,.55);
+  box-shadow:inset 0 0 0 1px rgba(240,225,215,.9);transition:transform .2s ease,box-shadow .2s ease}
+#view-diary .cal-day:hover{transform:translateY(-2px);box-shadow:0 5px 10px rgba(180,130,120,.16)}
+#view-diary .cal-day.today{border-color:#dd93a3;box-shadow:0 0 0 2px rgba(246,205,211,.65)}
+#view-diary .cal-day.editing{outline-color:var(--mint-deep);background:#fff}
+#view-diary .stat-bar{height:15px;background:rgba(246,233,226,.85);
+  box-shadow:inset 0 1px 3px rgba(180,140,120,.18)}
+#view-diary .recent-item{border-bottom:1px dashed #eed6d2;border-radius:12px;padding:11px 8px;transition:background .2s ease}
+#view-diary .recent-item:hover{background:rgba(251,233,236,.55)}
+#view-diary .recent-dot{box-shadow:inset 0 0 0 2px rgba(255,255,255,.8),0 3px 7px rgba(180,130,120,.16)}
+
+/* collection toolbar */
+#view-collect .search-box{border-color:#cfe4d6;background:rgba(255,255,248,.92);
+  box-shadow:0 6px 16px rgba(120,150,130,.14)}
+#view-collect .chip{background:rgba(255,255,248,.85);border-color:#d8e8dc;color:#6f8a78;
+  box-shadow:0 3px 7px rgba(120,150,130,.10);transition:.2s}
+#view-collect .chip:hover{transform:translateY(-1px);border-color:var(--mint-deep)}
+#view-collect .chip.on{background:linear-gradient(180deg,#9ccbb2,#84b99a);border-color:#84b99a;color:#fff;
+  box-shadow:0 5px 12px rgba(110,160,130,.3)}
+
+/* shelf: taped paper cards resting on wooden planks */
+#view-collect .shelf{gap:30px 16px;padding:8px 2px 6px}
+#view-collect .book{border-radius:5px 12px 12px 5px;padding-top:24px;
+  box-shadow:0 8px 18px rgba(130,120,100,.16),inset 0 0 0 4px rgba(255,255,255,.45),
+    inset 0 0 0 5px rgba(255,255,255,.55),
+    0 17px 0 -7px #dcbd97,0 20px 0 -7px #c8a87e,0 24px 14px -8px rgba(150,115,80,.35)}
+#view-collect .book:nth-child(odd){transform:rotate(-.7deg)}
+#view-collect .book:nth-child(even){transform:rotate(.7deg)}
+#view-collect .book:hover{transform:translateY(-5px) rotate(0)}
+#view-collect .book::after{content:"";left:50%;right:auto;top:-10px;bottom:auto;
+  transform:translateX(-50%) rotate(-3deg);width:62px;height:18px;
+  background:radial-gradient(circle,rgba(255,255,255,.85) 1.5px,transparent 1.7px) 0 0/10px 10px,rgba(247,232,189,.88);
+  border-left:1px dashed rgba(160,130,90,.4);border-right:1px dashed rgba(160,130,90,.4)}
+#view-collect .book:nth-child(even)::after{transform:translateX(-50%) rotate(3deg);
+  background:radial-gradient(circle,rgba(255,255,255,.85) 1.5px,transparent 1.7px) 0 0/10px 10px,rgba(191,227,208,.85)}
+#view-collect .book .cat{align-self:flex-start;background:rgba(255,255,255,.7);border-radius:999px;
+  padding:1px 10px 1px 12px;color:#7a8a72}
+#view-collect .book .ttl{color:#6b4a3f}
+#view-collect .book .tags{color:#c07a8a}
+#view-collect .new-book{background:rgba(255,255,248,.6);border-color:var(--mint-deep)}
+#view-collect .new-book .plus{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--mint-soft);box-shadow:inset 0 0 0 2px rgba(255,255,255,.8);margin-bottom:8px}
+#view-collect .empty-photo{border-width:8px;border-bottom-width:24px;border-radius:3px}
+
+/* collection editor blocks as taped notes */
+#view-editor .ed-title{color:#6b4a3f}
+#view-editor .ed-meta select,#view-editor .ed-meta input{border-color:#d8e8dc;background:rgba(255,255,248,.9)}
+#view-editor .block{background:rgba(255,255,248,.85);border-color:#e4ecdd;border-radius:16px;
+  box-shadow:0 6px 14px rgba(130,150,130,.10)}
+#view-editor .block::before{content:"";position:absolute;top:-9px;left:26px;width:54px;height:16px;
+  transform:rotate(-3deg);pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.85) 1.5px,transparent 1.7px) 0 0/10px 10px,rgba(191,227,208,.8);
+  border-left:1px dashed rgba(110,150,125,.4);border-right:1px dashed rgba(110,150,125,.4)}
+#view-editor .block:nth-of-type(even)::before{left:auto;right:90px;transform:rotate(3deg);
+  background:radial-gradient(circle,rgba(255,255,255,.85) 1.5px,transparent 1.7px) 0 0/10px 10px,rgba(246,205,211,.8)}
+#view-editor .link-card{border-radius:14px;box-shadow:0 4px 10px rgba(180,150,100,.12)}
+#view-editor .add-menu button{background:rgba(255,255,248,.85);box-shadow:0 3px 7px rgba(160,130,120,.10)}
+@media (max-width:520px){
+  #view-diary::before,#view-collect::before,#view-editor::before{inset:-10px -8px -24px;border-radius:26px}
+  #view-collect .shelf{gap:28px 12px}
+  #view-diary .sec-en{font-size:26px}
+  #view-collect .sec-en{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  #view-diary .cal-day,#view-collect .book,#view-collect .chip{transition:none}
+}
 </style>
 </head>
 <body>
@@ -899,7 +1062,6 @@ function healthTab(tab){
   });
 }
 function renderHealth(){ensureDiet(data);renderDiet();renderSleep();renderHr();healthTab(curHealthTab)}
-function mealKcalTotal(day){return MEALS.reduce((s,m)=>s+(day&&day[m.key]&&+day[m.key].kcal||0),0)}
 function renderDiet(){
   const t=todayStr(),day=data.diet[t]||{};
   document.getElementById("dietDateLabel").textContent=fmtDate(t);
@@ -909,14 +1071,12 @@ function renderDiet(){
       +'<span class="meal-ico">'+m.ico+'</span>'
       +'<span class="meal-main"><span class="meal-name">'+m.name+'</span><br>'
       +(rec?'<span class="meal-text">'+esc(rec.text||"")+'</span>'
-            +(rec.kcal?'<br><span class="meal-kcal">约 '+esc(rec.kcal)+' kcal</span>':"")
             +(rec.note?'<br><span class="meal-text">'+esc(rec.note)+'</span>':"")
           :'<span class="meal-text">'+m.hint+'</span>')
       +'</span><span class="meal-plus">'+(rec?"✎":"＋")+'</span></button>';
     if(editingMeal===m.key){
       html+='<div class="meal-form">'
         +'<input id="mealText" placeholder="吃了什么？比如：一碗牛肉面" value="'+esc(rec?rec.text||"":"")+'">'
-        +'<input id="mealKcal" type="number" inputmode="numeric" min="0" placeholder="热量 kcal（可以不填）" value="'+esc(rec&&rec.kcal?rec.kcal:"")+'">'
         +'<textarea id="mealNote" rows="2" placeholder="备注（可以不填）">'+esc(rec?rec.note||"":"")+'</textarea>'
         +'<div class="row-between">'
         +(rec?'<button class="btn small danger" onclick="deleteMeal(\''+m.key+'\')">删掉这一餐</button>':"<span></span>")
@@ -926,13 +1086,12 @@ function renderDiet(){
     }
     return html;
   }).join("");
-  const total=mealKcalTotal(day);
-  document.getElementById("dietTodayTotal").textContent=total?("今天记下的热量一共约 "+total+" kcal"):"点 + 记这一餐，热量可以不填，先记下来就好";
+  document.getElementById("dietTodayTotal").textContent="点 + 记这一餐，记吃了啥就好，漏了也不用补";
   const days=Object.keys(data.diet).filter(d=>d!==t&&Object.keys(data.diet[d]||{}).length).sort().reverse().slice(0,14);
   document.getElementById("dietHistory").innerHTML=days.length?days.map(d=>{
-    const dd=data.diet[d],tot=mealKcalTotal(dd);
+    const dd=data.diet[d];
     const parts=MEALS.filter(m=>dd[m.key]).map(m=>m.name+"："+esc(dd[m.key].text||"")).join(" · ");
-    return '<div class="diet-day"><div class="d">'+fmtDate(d)+(tot?' <span class="meal-kcal">约 '+tot+' kcal</span>':"")+'</div>'
+    return '<div class="diet-day"><div class="d">'+fmtDate(d)+'</div>'
       +'<div class="t">'+parts+"</div></div>";
   }).join(""):'<div class="empty-tip">还没有之前的记录，从今天开始吧 ♡</div>';
 }
@@ -941,13 +1100,12 @@ function editMeal(key){editingMeal=editingMeal===key?null:key;renderDiet();
 function cancelMeal(){editingMeal=null;renderDiet()}
 function saveMeal(key){
   const text=document.getElementById("mealText").value.trim();
-  const kcal=document.getElementById("mealKcal").value.trim();
   const note=document.getElementById("mealNote").value.trim();
   if(!text){toast("先写吃了什么吧");return}
   ensureDiet(data);
   const t=todayStr();
   if(!data.diet[t])data.diet[t]={};
-  data.diet[t][key]={text:text,kcal:kcal?+kcal:"",note:note};
+  data.diet[t][key]={text:text,note:note};
   editingMeal=null;save();renderDiet();toast("记好啦 ♡");
 }
 function deleteMeal(key){

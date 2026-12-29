@@ -218,6 +218,22 @@ input,textarea,select{font-family:inherit;color:var(--ink)}
 .book .tags{font-size:12px;color:#a96a78;margin-top:3px;word-break:break-all}
 .new-book{border:2px dashed var(--mint-deep);background:rgba(255,255,255,.55);align-items:center;justify-content:center;text-align:center;color:#5d8a71}
 .new-book .plus{font-size:38px;line-height:1;font-family:var(--hand)}
+/* 这一年:按月排开 */
+.year-view{grid-column:1/-1}
+.year-head{text-align:center;font-family:var(--serif);color:#5d8a71;margin:2px 0 14px}
+.year-head .yh-year{font-size:26px;letter-spacing:.14em}
+.year-head .yh-sub{font-size:13px;color:var(--ink-soft);margin-top:2px}
+.year-month{background:rgba(255,255,255,.78);border:1px solid #dcebe1;border-radius:14px;
+  padding:12px 16px 8px;margin:0 0 14px;box-shadow:var(--shadow)}
+.year-month h3{font-family:var(--serif);font-size:16px;color:#6b4a3f;margin:0 0 6px;letter-spacing:.18em}
+.year-month h3 .ym-n{font-size:12.5px;color:#a9bfae;letter-spacing:0;margin-left:6px}
+.year-item{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:none;
+  border-bottom:1px dashed #e3eee6;padding:8px 2px;color:var(--ink);cursor:pointer}
+.year-item:last-child{border-bottom:none}
+.year-item .yi-cat{flex:none;font-size:11.5px;letter-spacing:.14em;color:#5d8a71;background:rgba(230,244,236,.9);
+  border-radius:999px;padding:2px 9px}
+.year-item .yi-ttl{font-family:var(--serif);font-size:15.5px;line-height:1.45;flex:1;word-break:break-word}
+.year-item .yi-date{flex:none;font-size:12px;color:var(--ink-soft)}
 /* editor */
 .ed-title{width:100%;border:none;background:transparent;font-family:var(--serif);font-size:26px;text-align:center;outline:none;padding:4px}
 .ed-title::placeholder{color:#cbb8a8}
@@ -719,6 +735,7 @@ body::before{display:none}
   <figure class="sec-banner mint"><img src="assets/collage.jpg" alt="手账拼贴：星星钥匙扣、闪光水面和手写字" loading="lazy"></figure>
   <div class="toolbar">
     <input class="search-box" id="searchBox" type="search" placeholder="搜一搜收藏过的东西……" oninput="renderShelf()">
+    <div class="chips" id="yearChips"></div>
     <div class="chips" id="catChips"></div>
   </div>
   <div class="shelf" id="shelf"></div>
@@ -835,7 +852,7 @@ const MOODS=[
 const CATS=["全部","舞台","影视","学习","书籍","灵感","其他"];
 const BOOK_COLORS=["#fbe9ec","#e6f4ec","#fdf3d7","#efe9f4","#f6e3da","#e9eff4"];
 let data=loadData();
-let curView="home", editDate=todayStr(), selMood=null, calCursor=new Date(), curCat="全部", sortNew=true, curColId=null;
+let curView="home", editDate=todayStr(), selMood=null, calCursor=new Date(), curCat="全部", sortNew=true, curColId=null, curYear="全部", shelfMode="shelf";
 
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -1159,15 +1176,41 @@ function renderHr(){
 }
 
 /* ============ collection list ============ */
+function colDate(c){return new Date(c.created||c.updated||Date.now())}
 function renderShelf(){
+  const nowY=new Date().getFullYear();
+  const years=[...new Set(data.collections.map(c=>colDate(c).getFullYear()).concat(nowY))].sort((a,b)=>b-a);
+  document.getElementById("yearChips").innerHTML=
+    '<button class="chip'+(curYear==="全部"&&shelfMode==="shelf"?" on":"")+'" onclick="setYear(\'全部\')">全部年份</button>'
+    +years.map(y=>'<button class="chip'+(curYear===y&&shelfMode==="shelf"?" on":"")+'" onclick="setYear('+y+')">'+y+(y===nowY?" 今年":"")+"</button>").join("")
+    +'<button class="chip'+(shelfMode==="year"?" on":"")+'" onclick="toggleYearView()">📖 这一年</button>';
   document.getElementById("catChips").innerHTML=CATS.map(c=>
     '<button class="chip'+(curCat===c?" on":"")+'" onclick="setCat(\''+c+'\')">'+c+"</button>").join("")
-    +'<button class="chip" onclick="toggleSort()">'+(sortNew?"最新在前 ↓":"最旧在前 ↑")+"</button>";
+    +(shelfMode==="shelf"?'<button class="chip" onclick="toggleSort()">'+(sortNew?"最新在前 ↓":"最旧在前 ↑")+"</button>":"");
   const q=(document.getElementById("searchBox").value||"").trim().toLowerCase();
+  const showYear=shelfMode==="year"?(curYear==="全部"?nowY:curYear):curYear;
   let list=data.collections.filter(c=>(curCat==="全部"||c.cat===curCat)
+    &&(showYear==="全部"||colDate(c).getFullYear()===showYear)
     &&(!q||(c.title+" "+c.tags+" "+c.blocks.map(b=>b.text||b.title||"").join(" ")).toLowerCase().includes(q)));
-  list.sort((a,b)=>sortNew?b.updated-a.updated:a.updated-b.updated);
   const shelf=document.getElementById("shelf");
+  if(shelfMode==="year"){
+    list.sort((a,b)=>colDate(b)-colDate(a));
+    const byMonth={};
+    list.forEach(c=>{const m=colDate(c).getMonth();(byMonth[m]=byMonth[m]||[]).push(c)});
+    const months=Object.keys(byMonth).map(Number).sort((a,b)=>b-a);
+    shelf.innerHTML='<div class="year-view"><div class="year-head"><div class="yh-year">'+showYear+' 年</div>'
+      +'<div class="yh-sub">'+(curCat==="全部"?"这一年收藏的全部":curCat)+" · 共 "+list.length+" 篇</div></div>"
+      +(months.length?months.map(m=>'<div class="year-month"><h3>'+(m+1)+' 月<span class="ym-n">'+byMonth[m].length+' 篇</span></h3>'
+        +byMonth[m].map(c=>{const d=colDate(c);
+          return '<button class="year-item" onclick="openCollection(\''+c.id+'\')">'
+            +'<span class="yi-cat">'+esc(c.cat)+'</span><span class="yi-ttl">'+esc(c.title||"（还没起名字）")+"</span>"
+            +'<span class="yi-date">'+(d.getMonth()+1)+"."+d.getDate()+"</span></button>"}).join("")
+        +"</div>").join("")
+        :'<div class="empty-tip">这一年还没有'+(curCat==="全部"?"收藏":curCat)+"，慢慢来 ♡</div>")
+      +"</div>";
+    return;
+  }
+  list.sort((a,b)=>sortNew?b.updated-a.updated:a.updated-b.updated);
   shelf.innerHTML='<button class="book new-book" onclick="newCollection()"><span class="plus">＋</span><span>新建一篇收藏</span></button>'
     +list.map((c,i)=>{
       const d=new Date(c.updated);
@@ -1178,6 +1221,12 @@ function renderShelf(){
     +(list.length?"":'<div class="empty-tip" style="grid-column:1/-1"><img class="empty-photo" src="assets/pink-binder.jpg" alt="粉色活页手账" loading="lazy">这里还空空的，点左边的「新建一篇收藏」开始吧</div>');
 }
 function setCat(c){curCat=c;renderShelf()}
+function setYear(y){curYear=y;shelfMode="shelf";renderShelf()}
+function toggleYearView(){
+  if(shelfMode==="year"){shelfMode="shelf"}
+  else{shelfMode="year";if(curYear==="全部")curYear=new Date().getFullYear()}
+  renderShelf();
+}
 function toggleSort(){sortNew=!sortNew;renderShelf()}
 function newCollection(){
   const c={id:uid(),title:"",cat:"影视",tags:"",created:Date.now(),updated:Date.now(),

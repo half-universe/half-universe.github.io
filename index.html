@@ -426,50 +426,67 @@ body::before{display:none}
   100%{transform:translate3d(calc(var(--sway,26px) * -0.4),112vh,0) rotate(430deg)}}
 @media (prefers-reduced-motion:reduce){.leaves{display:none}.leaf{animation:none}}
 
-/* ===== health book ===== */
-.health-tabs{display:flex;gap:10px;justify-content:center;margin:0 auto 18px;position:relative;z-index:1}
-.health-tab{border:1.5px solid var(--pink-deep);background:rgba(255,253,246,.9);color:#a96a78;
-  border-radius:999px;padding:8px 26px;font-size:16px;letter-spacing:.2em;text-indent:.2em;transition:.25s;box-shadow:var(--shadow)}
-.health-tab.on{background:var(--pink-deep);color:#fff}
-.health-tab.mint{border-color:var(--mint-deep);color:#5d8a71}
-.health-tab.mint.on{background:var(--mint-deep);color:#fff}
-.health-pane{display:none}.health-pane.on{display:block}
-.meal-card{display:flex;align-items:center;gap:14px;background:#fffdf8;border:1.5px dashed var(--pink);
-  border-radius:16px;padding:14px 16px;margin-bottom:12px;text-align:left;width:100%;color:var(--ink)}
-.meal-ico{font-size:26px;width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;
-  background:var(--pink-soft);border-radius:50%}
-.meal-card:nth-child(2) .meal-ico{background:var(--butter-soft)}
-.meal-card:nth-child(3) .meal-ico{background:var(--lilac-soft)}
-.meal-main{flex:1;min-width:0}
-.meal-name{font-family:var(--serif);font-size:17px;letter-spacing:.15em}
-.meal-text{font-size:14.5px;color:var(--ink-soft);white-space:pre-wrap;word-break:break-word}
-.meal-plus{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--pink-deep);
-  color:#a96a78;font-size:20px;display:flex;align-items:center;justify-content:center;background:#fff}
-.meal-form{background:var(--pink-soft);border-radius:14px;padding:14px;margin:-4px 0 14px}
-.meal-form input,.meal-form textarea{width:100%;border:1px solid var(--line);border-radius:10px;
-  padding:9px 12px;font-size:15px;background:#fffdf8;margin-bottom:9px;outline:none}
-.meal-form input:focus,.meal-form textarea:focus{border-color:var(--pink-deep)}
-.meal-form .row-between{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.diet-day{padding:11px 2px;border-bottom:1px dashed var(--line)}
-.diet-day:last-child{border-bottom:none}
-.diet-day .d{font-family:var(--serif);letter-spacing:.08em}
-.diet-day .t{font-size:14px;color:var(--ink-soft)}
-.big-num{font-family:var(--serif);font-size:clamp(52px,14vw,76px);line-height:1.05;color:#8a5a4a;text-align:center}
-.big-num small{font-size:20px;color:var(--ink-soft)}
-.health-sub{text-align:center;color:var(--ink-soft);font-size:14.5px;margin:4px 0 14px}
-.health-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.health-cell{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
-.health-cell .v{font-family:var(--serif);font-size:21px;color:#8a5a4a}
-.health-cell .k{font-size:12.5px;color:var(--ink-soft)}
-.sleep-bars{display:flex;align-items:flex-end;gap:12px;height:150px;padding:10px 6px 0}
-.sleep-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.sleep-bar .bar{width:70%;max-width:52px;border-radius:10px 10px 4px 4px;
-  background:linear-gradient(180deg,var(--pink),var(--pink-deep));min-height:8px}
-.sleep-bar .bv{font-size:12.5px;color:#a96a78;margin-bottom:4px;white-space:nowrap}
-.sleep-bar .bd{font-size:12.5px;color:var(--ink-soft);margin-top:6px;white-space:nowrap}
-.hr-note{background:var(--mint-soft);border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:14.5px}
-.hr-note b{color:#5d8a71;font-family:var(--serif);letter-spacing:.06em}
-.health-updated{text-align:center;font-size:13px;color:var(--ink-soft);margin-top:4px}
+/* ===== check-in & wishes (mint clover) ===== */
+#view-wish{position:relative;isolation:isolate;font-family:var(--body)}
+#view-wish::before{content:"";position:absolute;inset:-14px -12px -30px;z-index:-1;border-radius:34px;
+  border:3px solid #f0cf6e;
+  background:
+    radial-gradient(circle at 18% 6%,rgba(255,255,255,.75),transparent 30%),
+    radial-gradient(rgba(90,150,110,.16) 1.6px,transparent 1.7px) 0 0/22px 22px,
+    linear-gradient(180deg,#cfe9e4 0%,#bfe6d2 45%,#a9dcc0 100%);
+  box-shadow:inset 0 0 0 6px rgba(255,253,246,.35),var(--shadow)}
+#view-wish .home-link{border-color:var(--mint-deep);color:#4f7d63;background:rgba(255,253,246,.9)}
+#view-wish .sec-en{color:#7aab8e}
+#view-wish .sec-title{color:#3f6b52}
+.wish-bells{text-align:center;font-size:40px;line-height:1;margin:2px 0 -6px;filter:drop-shadow(0 4px 6px rgba(160,120,80,.25))}
+.wish-bells .bow{font-size:30px;vertical-align:18px;margin:0 -14px}
+.wish-card{background:rgba(255,253,248,.88);border:1px solid rgba(180,215,195,.9);border-radius:22px;
+  padding:18px 16px;margin:0 auto 18px;max-width:720px;box-shadow:0 6px 16px rgba(90,140,110,.14);position:relative}
+.wish-card h3{font-family:var(--serif);margin:0 0 4px;color:#3f6b52;letter-spacing:.12em;font-size:19px}
+.wish-sub{color:#7d9a88;font-size:13.5px;margin:0 0 12px}
+.check-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.check-btn{border:1.5px solid #cfe4d6;background:rgba(255,255,255,.75);border-radius:18px;padding:14px 4px 10px;
+  color:#4f6b5a;font-family:var(--serif);font-size:16px;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:3px}
+.check-btn .ico{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:var(--mint-soft)}
+.check-btn:nth-child(2) .ico{background:var(--pink-soft)}
+.check-btn:nth-child(3) .ico{background:var(--butter-soft)}
+.check-btn:nth-child(4) .ico{background:#e3eef7}
+.check-btn .clover-slot{height:24px;display:flex;align-items:center}
+.check-btn.on{border-color:#7fb894;background:#eef8f1;box-shadow:0 5px 12px rgba(90,150,110,.2)}
+.check-btn:active{transform:scale(.96)}
+.clover-svg{display:inline-block;vertical-align:middle}
+.month-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.month-head b{font-family:var(--serif);color:#3f6b52;letter-spacing:.1em}
+.month-nav{border:1.5px solid #cfe4d6;background:#fff;color:#5d8a71;border-radius:999px;width:34px;height:34px;font-size:16px}
+.month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.month-wd{text-align:center;color:#7d9a88;font-size:12.5px;letter-spacing:.1em}
+.month-day{min-height:52px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid rgba(200,225,210,.8);
+  padding:4px 5px;font-size:13px;color:#6b8574}
+.month-day.blank{background:transparent;border:none}
+.month-day.today{border-color:#e8a7b4;box-shadow:0 0 0 2px rgba(246,205,211,.7)}
+.month-day .marks{display:flex;flex-wrap:wrap;gap:1px;margin-top:2px;line-height:0}
+.month-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13.5px;color:#5d7a68}
+.month-legend span{display:inline-flex;align-items:center;gap:4px}
+.wish-years{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.wish-year{border:1.5px solid #cfe4d6;background:rgba(255,255,255,.8);color:#5d8a71;border-radius:999px;padding:5px 16px;font-family:var(--serif)}
+.wish-year.on{background:#84b99a;border-color:#84b99a;color:#fff}
+.wish-add{display:flex;gap:8px;margin-bottom:8px}
+.wish-add input{flex:1;min-width:0;border:1px solid #cfe4d6;border-radius:12px;padding:10px 13px;font-size:15px;background:#fffdf8;outline:none}
+.wish-add input:focus{border-color:var(--mint-deep)}
+.wish-item{display:flex;align-items:center;gap:11px;padding:11px 2px;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.9) 55%,transparent 45%);background-size:9px 2px;
+  background-repeat:repeat-x;background-position:bottom}
+.wish-toggle{flex:none;border:none;background:none;padding:2px;line-height:0}
+.wish-text{flex:1;font-size:16px;color:#4f6b5a;word-break:break-word}
+.wish-item.done .wish-text{text-decoration:line-through;color:#9db8a8}
+.wish-del{flex:none;border:none;background:none;color:#c4a3ad;font-size:17px;padding:4px 6px}
+.wish-empty{text-align:center;color:#8aa894;padding:16px 0 8px;font-size:14.5px}
+.wish-foot{text-align:center;color:#5d8a71;font-family:var(--serif);letter-spacing:.15em;margin:6px 0 0}
+.ginger{position:absolute;bottom:-16px;width:44px;height:auto;filter:drop-shadow(0 3px 4px rgba(120,80,50,.3));pointer-events:none}
+.ginger.l{left:2px;transform:rotate(-8deg)}
+.ginger.r{right:2px;transform:rotate(8deg) scaleX(-1)}
+@media (max-width:520px){.check-btn{font-size:14.5px}.check-btn .ico{width:44px;height:44px;font-size:22px}.month-day{min-height:46px}}
+@media (prefers-reduced-motion:reduce){.check-btn{transition:none}}
 .sync-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:12px;font-family:var(--body);font-size:14px;color:#a96a78}
 .sync-row .btn{padding:6px 14px;font-size:13.5px}
 .sync-status{cursor:default}
@@ -655,7 +672,7 @@ body::before{display:none}
 
   <figure class="house-hero">
     <img src="assets/house.webp" alt="水彩小房子：粉色墙、棕色条纹屋顶、阁楼上有一扇发光的月亮窗，墙上有粉色和薄荷绿两扇门，粉色门旁站着灰色小猫 Catsan" width="970" height="1229">
-    <button class="moon-hot" onclick="go('health')" aria-label="进入健康本，记三餐，看睡眠和心率"></button>
+    <button class="moon-hot" onclick="go('wish')" aria-label="进入小打卡和愿望清单"></button>
     <button class="door-hot diary-hot" onclick="go('diary')" aria-label="进入记录本，只记录每天的心情">
       <span class="door-sign" aria-hidden="true">记录本</span>
       <span class="door-en" aria-hidden="true">my diary</span>
@@ -742,66 +759,44 @@ body::before{display:none}
   <p class="foot">collect the little things ♡</p>
 </section>
 
-<!-- ================= HEALTH ================= -->
-<section class="view" id="view-health">
+<!-- ================= CHECK-IN & WISHES ================= -->
+<section class="view" id="view-wish">
   <button class="home-link" onclick="go('home')">⌂ 回到小房子</button>
+  <div class="wish-bells" aria-hidden="true">🔔<span class="bow">🎀</span>🔔</div>
   <div class="sec-head">
-    <div class="sec-en">my health book</div>
-    <h2 class="sec-title">健康本</h2>
-  </div>
-  <div class="health-tabs">
-    <button class="health-tab on" id="htab-diet" onclick="healthTab('diet')">饮食</button>
-    <button class="health-tab" id="htab-sleep" onclick="healthTab('sleep')">睡眠</button>
-    <button class="health-tab mint" id="htab-hr" onclick="healthTab('hr')">心率</button>
+    <div class="sec-en">my little check-ins &amp; wishes</div>
+    <h2 class="sec-title">小打卡和愿望清单</h2>
   </div>
 
-  <div class="health-pane on" id="hpane-diet">
-    <div class="paper-card">
-      <div class="diary-date" id="dietDateLabel"></div>
-      <p class="diary-q">今日三餐</p>
-      <div id="mealCards"></div>
-      <div class="lace-edge"></div>
-      <p class="health-sub" id="dietTodayTotal" style="margin:12px 0 0"></p>
-    </div>
-    <div class="paper-card mint-tape">
-      <b style="font-family:var(--serif);letter-spacing:.2em">之前的记录</b>
-      <div id="dietHistory"></div>
-    </div>
+  <div class="wish-card">
+    <h3>今日打卡</h3>
+    <p class="wish-sub" id="checkDateLabel"></p>
+    <div class="check-row" id="checkRow"></div>
   </div>
 
-  <div class="health-pane" id="hpane-sleep">
-    <div class="paper-card">
-      <p class="diary-q" id="sleepTitle">昨晚睡得怎么样</p>
-      <div class="big-num" id="sleepBig"></div>
-      <p class="health-sub" id="sleepSub"></p>
-      <div class="health-grid" id="sleepGrid"></div>
-      <div class="lace-edge"></div>
+  <div class="wish-card">
+    <div class="month-head">
+      <button class="month-nav" onclick="moveCheckMonth(-1)" aria-label="上个月">‹</button>
+      <b id="checkMonthLabel"></b>
+      <button class="month-nav" onclick="moveCheckMonth(1)" aria-label="下个月">›</button>
     </div>
-    <div class="paper-card mint-tape">
-      <b style="font-family:var(--serif);letter-spacing:.2em">最近的睡眠</b>
-      <div class="sleep-bars" id="sleepBars"></div>
-    </div>
-    <p class="health-updated" id="sleepUpdated"></p>
+    <div class="month-grid" id="checkMonthGrid"></div>
+    <div class="month-legend" id="checkLegend"></div>
   </div>
 
-  <div class="health-pane" id="hpane-hr">
-    <div class="paper-card mint-tape">
-      <p class="diary-q">最近的心率</p>
-      <div class="big-num" id="hrBig"></div>
-      <p class="health-sub" id="hrSub"></p>
-      <div id="hrChart"></div>
-      <div class="lace-edge"></div>
+  <div class="wish-card">
+    <h3>愿望清单</h3>
+    <p class="wish-sub">写下想实现的小愿望，实现了就点一下三叶草 ♡</p>
+    <div class="wish-years" id="wishYears"></div>
+    <div class="wish-add">
+      <input id="wishInput" placeholder="比如：去海边看一次日出" maxlength="120"
+        onkeydown="if(event.key==='Enter')addWish()">
+      <button class="btn small solid" onclick="addWish()">＋ 加上</button>
     </div>
-    <div class="paper-card">
-      <b style="font-family:var(--serif);letter-spacing:.2em">这个心率代表什么</b>
-      <div style="height:12px"></div>
-      <div class="hr-note"><b>放松 · 静息 60–75</b><br>睡觉或安安静静休息时的心率。静息心率越低、越稳，通常说明身体恢复得越好。</div>
-      <div class="hr-note"><b>日常 · 日均 65–85</b><br>坐着、走动、吃饭混在一起的平均。实习走来走去的日子，日均高一点很正常。</div>
-      <div class="hr-note"><b>冲高 · 最高 120+</b><br>快走、爬楼、赶路，或者情绪激动的时候。偶尔冲高没事，看的是能不能很快降回来。</div>
-    </div>
-    <p class="health-updated" id="hrUpdated"></p>
+    <div id="wishList"></div>
   </div>
-  <p class="foot">eat well, sleep well ♡</p>
+  <p class="wish-foot">慢慢来，都会实现的 ♡</p>
+  <svg class="ginger l" viewBox="0 0 60 80" aria-hidden="true"><g fill="#6b4a35" stroke="#d9e6f2" stroke-width="2" stroke-dasharray="4 3"><circle cx="30" cy="14" r="11"/><path d="M30 24 L14 34 Q8 38 12 44 Q16 49 24 44 L24 66 Q24 74 30 74 Q36 74 36 66 L36 44 Q44 49 48 44 Q52 38 46 34 Z"/></g><circle cx="26" cy="13" r="1.8" fill="#f6cdd3"/><circle cx="34" cy="13" r="1.8" fill="#f6cdd3"/><circle cx="30" cy="34" r="2.4" fill="#cdbfd9"/><circle cx="30" cy="43" r="2.4" fill="#cdbfd9"/></svg><svg class="ginger r" viewBox="0 0 60 80" aria-hidden="true"><g fill="#6b4a35" stroke="#d9e6f2" stroke-width="2" stroke-dasharray="4 3"><circle cx="30" cy="14" r="11"/><path d="M30 24 L14 34 Q8 38 12 44 Q16 49 24 44 L24 66 Q24 74 30 74 Q36 74 36 66 L36 44 Q44 49 48 44 Q52 38 46 34 Z"/></g><circle cx="26" cy="13" r="1.8" fill="#f6cdd3"/><circle cx="34" cy="13" r="1.8" fill="#f6cdd3"/><circle cx="30" cy="34" r="2.4" fill="#cdbfd9"/><circle cx="30" cy="43" r="2.4" fill="#cdbfd9"/></svg>
 </section>
 
 <!-- ================= COLLECTION EDITOR ================= -->
@@ -856,12 +851,18 @@ let curView="home", editDate=todayStr(), selMood=null, calCursor=new Date(), cur
 
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function ensureDiet(d){if(d&&(!d.diet||typeof d.diet!=="object"))d.diet={};return d}
+function ensureDiet(d){if(!d||typeof d!=="object")return d;
+  if(!d.diet||typeof d.diet!=="object")d.diet={};
+  if(!d.checkins||typeof d.checkins!=="object")d.checkins={};
+  if(!Array.isArray(d.wishes))d.wishes=[];
+  if(!d.deletedCheckins||typeof d.deletedCheckins!=="object")d.deletedCheckins={};
+  if(!d.deletedWishes||typeof d.deletedWishes!=="object")d.deletedWishes={};
+  return d}
 function loadData(){
   try{const raw=localStorage.getItem(LS_KEY);if(raw){const d=JSON.parse(raw);if(d&&d.moods&&d.collections)return ensureDiet(d)}}catch(e){}
   const t=todayStr();
   const seed={updatedAt:0,welcome:"欢迎来到我的小房子，一半留给心情，一半留给喜欢的东西。",
-    moods:{},diet:{},collections:[
+    moods:{},diet:{},checkins:{},wishes:[],collections:[
       {id:uid(),title:"示例：把喜欢的舞台贴在这里",cat:"影视",tags:"示例,可以删掉",created:Date.now(),updated:Date.now(),
        blocks:[
          {id:uid(),type:"heading",text:"怎么用这一页"},
@@ -916,7 +917,7 @@ function go(view){
   window.scrollTo({top:0,behavior:"smooth"});
   if(view==="diary")renderDiary();
   if(view==="collect")renderShelf();
-  if(view==="health")renderHealth();
+  if(view==="wish")renderWish();
 }
 
 /* ============ home ============ */
@@ -1048,132 +1049,101 @@ function renderRecent(){
   });
 }
 
-/* ============ health book ============ */
-const HEALTH={
-  updated:"数据更新于 12月29日",
-  sleep:[
-    {date:"2026-12-23",bed:"00:22",wake:"04:33",hours:4.14,label:"4 小时 8 分",score:49,eff:"99.2%",awaken:2},
-    {date:"2026-12-25",bed:"01:07",wake:"09:47",hours:8.48,label:"8 小时 29 分",score:94,eff:"97.9%",awaken:5},
-    {date:"2026-12-26",bed:"00:27",wake:"07:24",hours:6.87,label:"6 小时 52 分",score:72,eff:"98.9%",awaken:2},
-    {date:"2026-12-27",bed:"23:56",wake:"06:29",hours:6.50,label:"6 小时 30 分",score:63,eff:"99.2%",awaken:1},
-    {date:"2026-12-28",bed:"23:55",wake:"07:28",hours:7.50,label:"7 小时 30 分",score:100,eff:"99.3%",awaken:2}
-  ],
-  hr:[
-    {date:"12-23",avg:65,max:73,rest:null},
-    {date:"12-25",avg:70,max:136,rest:63},
-    {date:"12-26",avg:74,max:162,rest:66},
-    {date:"12-27",avg:78,max:152,rest:69},
-    {date:"12-28",avg:74,max:124,rest:69}
-  ]
-};
-const MEALS=[
-  {key:"breakfast",name:"早餐",ico:"🥐",hint:"还没记"},
-  {key:"lunch",name:"午餐",ico:"🍱",hint:"还没记"},
-  {key:"dinner",name:"晚餐",ico:"🌙",hint:"还没记"}
+/* ============ check-in & wishes ============ */
+const CHECK_ITEMS=[
+  {key:"walk",name:"散步",ico:"🌳",color:"#7fb894"},
+  {key:"korean",name:"学韩语",ico:"📖",color:"#e8a7b4"},
+  {key:"sleep",name:"早睡",ico:"🌙",color:"#e3c878"},
+  {key:"water",name:"喝水",ico:"💧",color:"#93b8d8"}
 ];
-let curHealthTab="diet", editingMeal=null;
-function healthTab(tab){
-  curHealthTab=tab;
-  ["diet","sleep","hr"].forEach(t=>{
-    document.getElementById("htab-"+t).classList.toggle("on",t===tab);
-    document.getElementById("hpane-"+t).classList.toggle("on",t===tab);
-  });
+let checkCursor=new Date(), curWishYear=new Date().getFullYear();
+function cloverSVG(size,color,filled){
+  const c=color||"#7fb894", f=filled===false?"none":c;
+  return '<svg class="clover-svg" viewBox="0 0 40 40" width="'+(size||22)+'" height="'+(size||22)+'" aria-hidden="true">'
+    +'<g fill="'+f+'" stroke="'+c+'" stroke-width="2">'
+    +'<ellipse cx="20" cy="11" rx="7" ry="8"/>'
+    +'<ellipse cx="11" cy="21" rx="8" ry="7"/>'
+    +'<ellipse cx="29" cy="21" rx="8" ry="7"/>'
+    +'</g><path d="M20 24 Q19 32 14 37" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"/></svg>';
 }
-function renderHealth(){ensureDiet(data);renderDiet();renderSleep();renderHr();healthTab(curHealthTab)}
-function renderDiet(){
-  const t=todayStr(),day=data.diet[t]||{};
-  document.getElementById("dietDateLabel").textContent=fmtDate(t);
-  document.getElementById("mealCards").innerHTML=MEALS.map(m=>{
-    const rec=day[m.key];
-    let html='<button class="meal-card" onclick="editMeal(\''+m.key+'\')">'
-      +'<span class="meal-ico">'+m.ico+'</span>'
-      +'<span class="meal-main"><span class="meal-name">'+m.name+'</span><br>'
-      +(rec?'<span class="meal-text">'+esc(rec.text||"")+'</span>'
-            +(rec.note?'<br><span class="meal-text">'+esc(rec.note)+'</span>':"")
-          :'<span class="meal-text">'+m.hint+'</span>')
-      +'</span><span class="meal-plus">'+(rec?"✎":"＋")+'</span></button>';
-    if(editingMeal===m.key){
-      html+='<div class="meal-form">'
-        +'<input id="mealText" placeholder="吃了什么？比如：一碗牛肉面" value="'+esc(rec?rec.text||"":"")+'">'
-        +'<textarea id="mealNote" rows="2" placeholder="备注（可以不填）">'+esc(rec?rec.note||"":"")+'</textarea>'
-        +'<div class="row-between">'
-        +(rec?'<button class="btn small danger" onclick="deleteMeal(\''+m.key+'\')">删掉这一餐</button>':"<span></span>")
-        +'<span><button class="btn small" onclick="cancelMeal()">取消</button> '
-        +'<button class="btn small solid" onclick="saveMeal(\''+m.key+'\')">记好了 ♡</button></span>'
-        +'</div></div>';
-    }
-    return html;
+function renderWish(){ensureDiet(data);renderCheckToday();renderCheckMonth();renderWishes()}
+function renderCheckToday(){
+  const t=todayStr(),day=data.checkins[t]||{};
+  document.getElementById("checkDateLabel").textContent=fmtDate(t)+" · 做了就点一下，再点一下取消";
+  document.getElementById("checkRow").innerHTML=CHECK_ITEMS.map(it=>{
+    const on=!!day[it.key];
+    return '<button class="check-btn'+(on?" on":"")+'" onclick="toggleCheck(\''+it.key+'\')" aria-pressed="'+on+'">'
+      +'<span class="ico">'+it.ico+'</span>'+it.name
+      +'<span class="clover-slot">'+cloverSVG(23,it.color,on)+'</span></button>';
   }).join("");
-  document.getElementById("dietTodayTotal").textContent="点 + 记这一餐，记吃了啥就好，漏了也不用补";
-  const days=Object.keys(data.diet).filter(d=>d!==t&&Object.keys(data.diet[d]||{}).length).sort().reverse().slice(0,14);
-  document.getElementById("dietHistory").innerHTML=days.length?days.map(d=>{
-    const dd=data.diet[d];
-    const parts=MEALS.filter(m=>dd[m.key]).map(m=>m.name+"："+esc(dd[m.key].text||"")).join(" · ");
-    return '<div class="diet-day"><div class="d">'+fmtDate(d)+'</div>'
-      +'<div class="t">'+parts+"</div></div>";
-  }).join(""):'<div class="empty-tip">还没有之前的记录，从今天开始吧 ♡</div>';
 }
-function editMeal(key){editingMeal=editingMeal===key?null:key;renderDiet();
-  const el=document.getElementById("mealText");if(el)el.focus()}
-function cancelMeal(){editingMeal=null;renderDiet()}
-function saveMeal(key){
-  const text=document.getElementById("mealText").value.trim();
-  const note=document.getElementById("mealNote").value.trim();
-  if(!text){toast("先写吃了什么吧");return}
+function toggleCheck(key){
   ensureDiet(data);
-  const t=todayStr();
-  if(!data.diet[t])data.diet[t]={};
-  data.diet[t][key]={text:text,note:note};
-  editingMeal=null;save();renderDiet();toast("记好啦 ♡");
+  const t=todayStr(),id=t+":"+key;
+  if(!data.checkins[t])data.checkins[t]={};
+  if(data.checkins[t][key]){
+    delete data.checkins[t][key];
+    if(!Object.keys(data.checkins[t]).length)delete data.checkins[t];
+    data.deletedCheckins[id]=Date.now();
+  }else{
+    data.checkins[t][key]=Date.now();
+    delete data.deletedCheckins[id];
+  }
+  save();renderCheckToday();renderCheckMonth();
 }
-function deleteMeal(key){
-  if(!confirm("把这一餐的记录删掉吗？"))return;
-  const t=todayStr();
-  if(data.diet[t]){delete data.diet[t][key];if(!Object.keys(data.diet[t]).length)delete data.diet[t]}
-  editingMeal=null;save();renderDiet();toast("删掉啦");
+function moveCheckMonth(n){checkCursor.setMonth(checkCursor.getMonth()+n);renderCheckMonth()}
+function renderCheckMonth(){
+  const y=checkCursor.getFullYear(),m=checkCursor.getMonth();
+  document.getElementById("checkMonthLabel").textContent=y+" 年 "+(m+1)+" 月打卡";
+  const first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),today=todayStr();
+  let html=["日","一","二","三","四","五","六"].map(w=>'<div class="month-wd">'+w+"</div>").join("");
+  for(let i=0;i<first.getDay();i++)html+='<div class="month-day blank"></div>';
+  const counts={};CHECK_ITEMS.forEach(it=>counts[it.key]=0);
+  for(let d=1;d<=days;d++){
+    const ds=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    const day=data.checkins[ds]||{};
+    const marks=CHECK_ITEMS.filter(it=>day[it.key]).map(it=>{counts[it.key]++;return cloverSVG(15,it.color,true)}).join("");
+    html+='<div class="month-day'+(ds===today?" today":"")+'">'+d+'<div class="marks">'+marks+"</div></div>";
+  }
+  document.getElementById("checkMonthGrid").innerHTML=html;
+  document.getElementById("checkLegend").innerHTML=CHECK_ITEMS.map(it=>
+    "<span>"+cloverSVG(16,it.color,true)+it.name+" "+counts[it.key]+" 天</span>").join("");
 }
-function renderSleep(){
-  const s=HEALTH.sleep,last=s[s.length-1];
-  document.getElementById("sleepTitle").textContent=last.hours>=6.5?"昨晚睡得还不错":(last.hours>=4.5?"昨晚睡得有点少":"昨晚睡得太少啦");
-  document.getElementById("sleepBig").innerHTML=esc(last.label.replace(" 小时 ","<small> 小时 </small>").replace(" 分","<small> 分</small>"));
-  document.getElementById("sleepSub").textContent=last.bed+" 入睡 · "+last.wake+" 醒来";
-  document.getElementById("sleepGrid").innerHTML=
-    '<div class="health-cell"><div class="v">'+last.score+'</div><div class="k">睡眠分数</div></div>'
-    +'<div class="health-cell"><div class="v">'+esc(last.eff)+'</div><div class="k">睡眠效率</div></div>'
-    +'<div class="health-cell"><div class="v">'+last.awaken+' 次</div><div class="k">夜间醒来</div></div>';
-  const max=Math.max(8,...s.map(x=>x.hours));
-  document.getElementById("sleepBars").innerHTML=s.map(x=>{
-    const p=x.date.split("-");
-    return '<div class="sleep-bar"><div class="bv">'+x.label.replace(" 小时 ","h").replace(" 分","m")+'</div>'
-      +'<div class="bar" style="height:'+Math.round(x.hours/max*100)+'%"></div>'
-      +'<div class="bd">'+(+p[1])+"/"+(+p[2])+"</div></div>";
-  }).join("");
-  document.getElementById("sleepUpdated").textContent=HEALTH.updated+" · Catsan 每天帮你更新";
+function renderWishes(){
+  const nowY=new Date().getFullYear();
+  const years=[...new Set(data.wishes.map(w=>w.year).concat(nowY,curWishYear))].sort((a,b)=>b-a);
+  document.getElementById("wishYears").innerHTML=years.map(y=>
+    '<button class="wish-year'+(y===curWishYear?" on":"")+'" onclick="setWishYear('+y+')">'+y+(y===nowY?" 今年":"")+"</button>").join("");
+  const list=data.wishes.filter(w=>w.year===curWishYear)
+    .sort((a,b)=>(a.done-b.done)||((a.created||0)-(b.created||0)));
+  document.getElementById("wishList").innerHTML=list.length?list.map(w=>
+    '<div class="wish-item'+(w.done?" done":"")+'">'
+    +'<button class="wish-toggle" onclick="toggleWish(\''+w.id+'\')" aria-label="标记愿望完成或未完成">'
+    +cloverSVG(26,w.done?"#7fb894":"#a9cbb4",!!w.done)+"</button>"
+    +'<span class="wish-text">'+esc(w.text)+"</span>"
+    +'<button class="wish-del" onclick="deleteWish(\''+w.id+'\')" aria-label="删掉这个愿望">×</button></div>'
+  ).join(""):'<div class="wish-empty">这一年还没有愿望，先写一个小小的吧 ♡</div>';
 }
-function renderHr(){
-  const hr=HEALTH.hr,last=hr[hr.length-1];
-  const avgAll=Math.round(hr.reduce((s,x)=>s+x.avg,0)/hr.length);
-  document.getElementById("hrBig").innerHTML=last.avg+"<small> bpm</small>";
-  document.getElementById("hrSub").textContent="最近一天日均 · 近 "+hr.length+" 天平均 "+avgAll+" bpm"
-    +(last.rest?" · 静息 "+last.rest+" bpm":"")+" · 最高 "+last.max+" bpm";
-  const W=640,H=210,padL=44,padR=16,padT=18,padB=34;
-  const vals=hr.flatMap(x=>[x.avg,x.max]);
-  const lo=Math.max(0,Math.min(...vals)-12),hi=Math.max(...vals)+12;
-  const X=i=>padL+i*(W-padL-padR)/Math.max(1,hr.length-1);
-  const Y=v=>padT+(hi-v)/(hi-lo)*(H-padT-padB);
-  const line=key=>hr.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x[key]).toFixed(1)).join(" ");
-  document.getElementById("hrChart").innerHTML=
-    '<svg viewBox="0 0 '+W+" "+H+'" style="width:100%;height:auto" role="img" aria-label="心率趋势图">'
-    +[lo,Math.round((lo+hi)/2),hi].map(v=>'<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e9dcc8" stroke-dasharray="4 5"/>'
-      +'<text x="'+(padL-8)+'" y="'+(Y(v)+4)+'" font-size="13" fill="#9a8578" text-anchor="end">'+v+"</text>").join("")
-    +'<path d="'+line("max")+'" fill="none" stroke="#e8a7b4" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>'
-    +'<path d="'+line("avg")+'" fill="none" stroke="#8fc7ab" stroke-width="3.5" stroke-linecap="round"/>'
-    +hr.map((x,i)=>'<circle cx="'+X(i)+'" cy="'+Y(x.avg)+'" r="5" fill="#fffdf8" stroke="#8fc7ab" stroke-width="3"/>'
-      +'<text x="'+X(i)+'" y="'+(Y(x.avg)-12)+'" font-size="14" fill="#5d8a71" text-anchor="middle">'+x.avg+"</text>"
-      +'<text x="'+X(i)+'" y="'+(H-10)+'" font-size="13" fill="#9a8578" text-anchor="middle">'+esc(x.date)+"</text>").join("")
-    +"</svg>"
-    +'<p class="health-sub" style="margin:2px 0 0">绿线是日均，粉色虚线是当天最高</p>';
-  document.getElementById("hrUpdated").textContent=HEALTH.updated+" · Catsan 每天帮你更新";
+function setWishYear(y){curWishYear=y;renderWishes()}
+function addWish(){
+  const el=document.getElementById("wishInput"),text=el.value.trim();
+  if(!text){toast("先写一个愿望吧");return}
+  ensureDiet(data);
+  const now=Date.now();
+  data.wishes.push({id:uid(),text:text,year:curWishYear,done:false,created:now,updated:now});
+  el.value="";save();renderWishes();toast("愿望收好啦 ♡");
+}
+function toggleWish(id){
+  const w=data.wishes.find(x=>x.id===id);if(!w)return;
+  w.done=!w.done;w.updated=Date.now();save();renderWishes();
+  if(w.done)toast("实现啦，好厉害 ♡");
+}
+function deleteWish(id){
+  if(!confirm("把这个愿望删掉吗？"))return;
+  ensureDiet(data);
+  data.wishes=data.wishes.filter(x=>x.id!==id);
+  data.deletedWishes[id]=Date.now();
+  save();renderWishes();toast("删掉啦");
 }
 
 /* ============ collection list ============ */
@@ -1472,6 +1442,30 @@ function mergeData(local,remote){
   }
   out.collections=out.collections.filter(c=>!out.deletedCols[c.id]);
   for(const d of Object.keys(remote.diet||{}))if(!out.diet[d])out.diet[d]=remote.diet[d];
+  out.checkins=out.checkins||{};out.wishes=out.wishes||[];
+  out.deletedCheckins=Object.assign({},remote.deletedCheckins||{},out.deletedCheckins||{});
+  out.deletedWishes=Object.assign({},remote.deletedWishes||{},out.deletedWishes||{});
+  for(const d of Object.keys(remote.checkins||{})){
+    if(!out.checkins[d])out.checkins[d]={};
+    for(const k of Object.keys(remote.checkins[d]||{})){
+      const ts=remote.checkins[d][k];
+      if(!out.checkins[d][k]||ts>out.checkins[d][k])out.checkins[d][k]=ts;
+    }
+  }
+  for(const id of Object.keys(out.deletedCheckins)){
+    const parts=id.split(":"),d=parts[0],k=parts[1];
+    if(out.checkins[d]&&out.checkins[d][k]&&out.deletedCheckins[id]>=out.checkins[d][k]){
+      delete out.checkins[d][k];
+      if(!Object.keys(out.checkins[d]).length)delete out.checkins[d];
+    }
+  }
+  const wishById={};out.wishes.forEach(w=>wishById[w.id]=w);
+  for(const w of (remote.wishes||[])){
+    const l=wishById[w.id];
+    if(!l){out.wishes.push(w);wishById[w.id]=w}
+    else if((w.updated||0)>(l.updated||0)){out.wishes[out.wishes.indexOf(l)]=w;wishById[w.id]=w}
+  }
+  out.wishes=out.wishes.filter(w=>!out.deletedWishes[w.id]||(w.updated||0)>out.deletedWishes[w.id]);
   if(!out.welcome&&remote.welcome)out.welcome=remote.welcome;
   out.updatedAt=Math.max(local.updatedAt||0,remote.updatedAt||0);
   return ensureDiet(out);
@@ -1489,7 +1483,7 @@ async function applyRemote(payload){
   try{data=mergeData(data,payload.data);save()}finally{applyingRemote=false}
   initHomeWelcome();editDate=todayStr();calCursor=new Date();
   renderDiary();if(typeof renderShelf==="function")renderShelf();
-  if(curView==="health")renderHealth();
+  if(curView==="wish")renderWish();
   if(curView==="editor"){if(curCol())openCollection(curColId);else go("home")}
 }
 async function buildPayload(){

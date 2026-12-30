@@ -655,6 +655,50 @@ body::before{display:none}
 @media (prefers-reduced-motion:reduce){
   #view-diary .cal-day,#view-collect .book,#view-collect .chip{transition:none}
 }
+
+/* ===== resident archive card (cup / doll / anything) ===== */
+.resident-card{position:relative;background:#fdf8ee;background-image:radial-gradient(rgba(214,180,190,.14) 1px,transparent 1.4px);background-size:22px 22px;border:1.5px solid #e8d5c4;border-radius:18px;padding:26px 20px 20px;margin:4px 0 2px;font-family:var(--body);color:#6b4a3f;overflow:hidden}
+.resident-card::before{content:"";position:absolute;inset:7px;border:1.5px solid rgba(190,150,140,.45);border-radius:13px;pointer-events:none;
+  background:
+   radial-gradient(circle at 0 0,transparent 0)} 
+.resident-card::after{content:"🌹 · ✦ · 🌹";position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:11px;letter-spacing:.35em;color:rgba(180,120,130,.55);pointer-events:none}
+.resident-bow{text-align:center;font-size:30px;line-height:1;margin:-8px 0 2px;filter:drop-shadow(0 3px 4px rgba(180,120,130,.25))}
+.resident-title{text-align:center;font-family:var(--serif);font-size:25px;letter-spacing:.35em;text-indent:.35em;margin:0;color:#6b4a3f}
+.resident-en{text-align:center;font-size:11px;letter-spacing:.4em;text-indent:.4em;color:#b08d7a;margin:3px 0 18px}
+.resident-main{display:flex;gap:18px;align-items:flex-start;position:relative;z-index:1}
+.resident-photo{flex:0 0 42%;max-width:210px;transform:none}
+.resident-frame{position:relative;transform:none;background:#fffdf8;padding:9px 9px 26px;border:1.5px solid #d9c3b2;outline:1.5px dashed rgba(180,140,140,.55);outline-offset:3px;border-radius:4px;box-shadow:2px 3px 0 rgba(190,155,140,.18)}
+.resident-frame::before{content:"";position:absolute;inset:-7px;border-radius:8px;pointer-events:none;opacity:.55;
+  background:
+   radial-gradient(circle,rgba(255,255,255,.95) 2.2px,transparent 2.6px) 0 0/13px 13px repeat-x,
+   radial-gradient(circle,rgba(255,255,255,.95) 2.2px,transparent 2.6px) 0 100%/13px 13px repeat-x,
+   radial-gradient(circle,rgba(255,255,255,.95) 2.2px,transparent 2.6px) 0 0/13px 13px repeat-y,
+   radial-gradient(circle,rgba(255,255,255,.95) 2.2px,transparent 2.6px) 100% 0/13px 13px repeat-y}
+.resident-frame img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transform:none;border-radius:2px;background:#f6e9e4}
+.resident-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;aspect-ratio:3/4;background:#f9efe8;color:#b08d7a;font-family:var(--serif);font-size:14px;letter-spacing:.15em;border:1px dashed #dec7b4;border-radius:2px;cursor:pointer;text-align:center;padding:10px}
+.resident-empty .big{font-size:34px;letter-spacing:0}
+.resident-cap{text-align:center;font-family:var(--serif);font-size:12.5px;color:#a9836d;margin-top:7px;letter-spacing:.2em}
+.resident-photo-btn{display:block;width:100%;margin-top:12px;border:1.5px dashed #d8a7b4;background:rgba(255,253,248,.9);border-radius:999px;padding:6px 10px;font-family:var(--serif);font-size:13.5px;color:#a96a78;cursor:pointer}
+.resident-fields{flex:1;min-width:0;display:flex;flex-direction:column;gap:13px;padding-top:4px}
+.resident-row{display:flex;align-items:baseline;gap:10px;border-bottom:1px dotted #dec7b4;padding-bottom:7px}
+.resident-row label{flex:0 0 auto;background:#fbe9ec;color:#a96a78;border-radius:999px;padding:1px 11px 1px 13px;font-family:var(--serif);font-size:14px;letter-spacing:.18em}
+.resident-row input{flex:1;min-width:0;border:none;background:transparent;outline:none;font-family:var(--serif);font-size:16.5px;color:#6b4a3f;padding:2px 0}
+.resident-row input::placeholder,.resident-sec textarea::placeholder{color:#cdb2a2}
+.resident-sec{position:relative;z-index:1;margin-top:20px}
+.resident-sec h4{margin:0 0 6px;font-family:var(--serif);font-size:16.5px;font-weight:normal;letter-spacing:.25em;color:#6b4a3f}
+.resident-sec h4::after{content:"";display:inline-block;vertical-align:middle;width:42%;margin-left:12px;border-top:1px dotted #dec7b4}
+.resident-sec textarea{width:100%;border:none;background:transparent;outline:none;resize:vertical;font-family:var(--serif);font-size:15.5px;line-height:1.85;color:#6b4a3f;padding:2px 4px;min-height:0}
+.resident-review{background:rgba(251,233,236,.55);border:1px solid rgba(232,197,205,.8);border-radius:14px;padding:8px 14px;margin-top:6px}
+.resident-review textarea{text-align:center}
+.resident-butterfly{text-align:center;font-size:20px;opacity:.65;margin-top:14px;line-height:1}
+@media (max-width:520px){
+  .resident-card{padding:22px 14px 18px}
+  .resident-main{gap:13px}
+  .resident-photo{flex-basis:40%}
+  .resident-row{gap:7px}
+  .resident-row label{font-size:13px;padding:1px 8px 1px 10px}
+  .resident-row input{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -818,6 +862,7 @@ body::before{display:none}
       <button onclick="addVideoBlock()">＋ 视频链接</button>
       <button onclick="addLinkBlock()">＋ 网址</button>
       <button onclick="document.getElementById('blockFile').click()">＋ 上传文件</button>
+      <button onclick="addBlock('resident')">＋ 居民档案</button>
       <input type="file" id="blockFile" hidden onchange="addFileBlock(this)">
     </div>
     <p style="font-size:13px;color:var(--ink-soft);text-align:center;margin:8px 0 0">
@@ -1162,7 +1207,7 @@ function renderShelf(){
   const showYear=shelfMode==="year"?(curYear==="全部"?nowY:curYear):curYear;
   let list=data.collections.filter(c=>(curCat==="全部"||c.cat===curCat)
     &&(showYear==="全部"||colDate(c).getFullYear()===showYear)
-    &&(!q||(c.title+" "+c.tags+" "+c.blocks.map(b=>b.text||b.title||"").join(" ")).toLowerCase().includes(q)));
+    &&(!q||(c.title+" "+c.tags+" "+c.blocks.map(b=>[b.text,b.title,b.name,b.birthday,b.personality,b.job,b.experience,b.review].filter(Boolean).join(" ")).join(" ")).toLowerCase().includes(q)));
   const shelf=document.getElementById("shelf");
   if(shelfMode==="year"){
     list.sort((a,b)=>colDate(b)-colDate(a));
@@ -1220,7 +1265,7 @@ function edField(k,v){const c=curCol();if(!c)return;c[k]=v;touch()}
 function deleteCollection(){
   const c=curCol();if(!c)return;
   if(!confirm("把这篇收藏整篇删掉吗？删了就找不回来啦。"))return;
-  c.blocks.forEach(b=>{if(b.fileId)fileDel(b.fileId)});
+  c.blocks.forEach(b=>{if(b.fileId)fileDel(b.fileId);if(b.photoId)fileDel(b.photoId)});
   data.collections=data.collections.filter(x=>x.id!==c.id);(data.deletedCols=data.deletedCols||{})[c.id]=Date.now();save();
   toast("删掉啦");go("collect");
 }
@@ -1303,11 +1348,57 @@ function moveBlock(id,dir){
 function delBlock(id){
   const c=curCol(),b=c.blocks.find(x=>x.id===id);
   if(!confirm("删掉这一块吗？"))return;
-  if(b&&b.fileId)fileDel(b.fileId);
+  if(b&&b.fileId)fileDel(b.fileId);if(b&&b.photoId)fileDel(b.photoId);
   c.blocks=c.blocks.filter(x=>x.id!==id);touch();renderBlocks();
 }
 function autoGrow(el){el.style.height="auto";el.style.height=Math.max(56,el.scrollHeight)+"px"}
-const KIND_LABEL={text:"✎ 感想",heading:"❀ 小标题",video:"▶ 视频",link:"🔗 网址",file:"✿ 文件"};
+
+function residentField(id,k,v){const c=curCol(),b=c&&c.blocks.find(x=>x.id===id);if(b){b[k]=v;touch()}}
+async function residentPhoto(id,input){
+  const f=input.files&&input.files[0];input.value="";
+  if(!f)return;
+  if(!f.type.startsWith("image/")){toast("证件照要传图片哦");return}
+  if(f.size>200*1024*1024){toast("这个文件太大了，浏览器存不下，换个小一点的吧");return}
+  const c=curCol(),b=c&&c.blocks.find(x=>x.id===id);if(!b)return;
+  let toStore=f;
+  if(f.type!=="image/gif"){try{toStore=await shrinkImage(f)}catch(e){}}
+  const fid=uid();
+  try{await filePut(fid,toStore)}catch(e){toast("照片没存进去，换张小一点的照片再试试");return}
+  if(b.photoId)fileDel(b.photoId);
+  b.photoId=fid;touch();renderBlocks();toast("证件照贴好啦");
+}
+function residentHtml(b){
+  const row=(label,k,ph)=>'<div class="resident-row"><label>'+label+'</label>'
+    +'<input value="'+esc(b[k]||"")+'" placeholder="'+ph+'" oninput="residentField(\''+b.id+'\',\''+k+'\',this.value)"></div>';
+  const photo=b.photoId
+    ?'<div data-resident-slot="'+b.id+'"><div class="resident-empty"><span class="big">📷</span>正在打开照片……</div></div>'
+    :'<button type="button" class="resident-empty" onclick="document.getElementById(\'residentFile-'+b.id+'\').click()"><span class="big">📷</span>点这里贴证件照</button>';
+  return '<div class="resident-card">'
+    +'<div class="resident-bow" aria-hidden="true">🎀</div>'
+    +'<h3 class="resident-title">居民档案卡</h3><p class="resident-en">RESIDENT PROFILE</p>'
+    +'<div class="resident-main"><div class="resident-photo"><div class="resident-frame">'+photo
+    +'<div class="resident-cap">证 件 照 ♡</div></div>'
+    +'<button type="button" class="resident-photo-btn" onclick="document.getElementById(\'residentFile-'+b.id+'\').click()">'+(b.photoId?"换一张证件照":"＋ 上传证件照")+'</button>'
+    +'<input type="file" id="residentFile-'+b.id+'" accept="image/*" hidden onchange="residentPhoto(\''+b.id+'\',this)">'
+    +'</div><div class="resident-fields">'
+    +row("姓名","name","给它起个名字")
+    +row("生日","birthday","来到我家那天")
+    +row("性格","personality","比如：傲娇 · 慢热")
+    +row("岗位","job","比如：装热水 / 陪睡")
+    +'</div></div>'
+    +'<div class="resident-sec"><h4>🌹 工作经历</h4>'
+    +'<textarea rows="3" placeholder="杯子写装过什么，娃娃写陪你做过什么，一行一条……" oninput="residentField(\''+b.id+'\',\'experience\',this.value);autoGrow(this)">'+esc(b.experience||"")+'</textarea></div>'
+    +'<div class="resident-sec"><h4>🌹 自我评价</h4><div class="resident-review">'
+    +'<textarea rows="2" placeholder="一句话介绍自己……" oninput="residentField(\''+b.id+'\',\'review\',this.value);autoGrow(this)">'+esc(b.review||"")+'</textarea></div></div>'
+    +'<div class="resident-butterfly" aria-hidden="true">🦋</div></div>';
+}
+async function fillResidentSlot(b){
+  const slot=document.querySelector('[data-resident-slot="'+b.id+'"]');if(!slot||!b.photoId)return;
+  const blob=await fileGet(b.photoId).catch(()=>null);
+  if(!blob){slot.innerHTML='<div class="resident-empty"><span class="big">📷</span>照片找不到了，换一张吧</div>';return}
+  slot.innerHTML='<img src="'+URL.createObjectURL(blob)+'" alt="居民证件照">';
+}
+const KIND_LABEL={text:"✎ 感想",heading:"❀ 小标题",video:"▶ 视频",link:"🔗 网址",file:"✿ 文件",resident:"🎀 居民档案"};
 function renderBlocks(){
   const c=curCol();if(!c)return;
   const box=document.getElementById("blocks");
@@ -1328,6 +1419,8 @@ function renderBlocks(){
       inner='<input class="link-title-input" value="'+esc(b.title||"")+'" placeholder="给这个网址起个名字（不写也可以）" oninput="blockTitle(\''+b.id+'\',this.value)">'
         +'<a class="link-card" href="'+esc(b.url)+'" target="_blank" rel="noopener"><span class="ic">🌐</span>'
         +'<span><span class="lt">'+esc(b.title||host)+'</span><br><span class="lu">'+esc(b.url)+"</span></span></a>";
+    }else if(b.type==="resident"){
+      inner=residentHtml(b);
     }else if(b.type==="file"){
       inner='<div data-file-slot="'+b.id+'"><div class="empty-tip">正在打开文件……</div></div>'
         +'<div class="file-name">'+esc(b.name||"文件")+"</div>";
@@ -1340,6 +1433,7 @@ function renderBlocks(){
   }).join("");
   box.querySelectorAll("textarea").forEach(autoGrow);
   c.blocks.filter(b=>b.type==="file").forEach(b=>fillFileSlot(b));
+  c.blocks.filter(b=>b.type==="resident"&&b.photoId).forEach(b=>fillResidentSlot(b));
 }
 async function fillFileSlot(b){
   const slot=document.querySelector('[data-file-slot="'+b.id+'"]');if(!slot)return;

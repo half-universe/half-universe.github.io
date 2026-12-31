@@ -599,6 +599,31 @@ body::before{display:none}
 #view-diary .recent-item{border-bottom:1px dashed #eed6d2;border-radius:12px;padding:11px 8px;transition:background .2s ease}
 #view-diary .recent-item:hover{background:rgba(251,233,236,.55)}
 #view-diary .recent-dot{box-shadow:inset 0 0 0 2px rgba(255,255,255,.8),0 3px 7px rgba(180,130,120,.16)}
+/* recent moods: card grid (only this section) */
+#view-diary .recent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+#view-diary .recent-grid .empty-tip{grid-column:1/-1}
+#view-diary .recent-card{position:relative;display:flex;flex-direction:column;gap:8px;min-height:196px;
+  padding:20px 12px 12px;text-align:left;font-family:var(--serif);color:var(--ink);cursor:pointer;
+  background:rgba(255,255,255,.68);border:1px solid #f0d9d6;border-radius:14px;
+  box-shadow:0 5px 14px rgba(180,130,120,.13);transition:transform .2s ease,box-shadow .2s ease}
+#view-diary .recent-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(180,130,120,.18)}
+#view-diary .recent-card::before{content:"";position:absolute;top:-8px;left:50%;width:54px;height:16px;
+  transform:translateX(-50%) rotate(-3deg);pointer-events:none;border-radius:2px;
+  background:radial-gradient(circle,rgba(255,255,255,.9) 1.5px,transparent 1.7px) 0 0/10px 10px,rgba(246,205,211,.85);
+  border-left:1px dashed rgba(160,110,120,.35);border-right:1px dashed rgba(160,110,120,.35)}
+#view-diary .recent-card:nth-child(even)::before{transform:translateX(-50%) rotate(3deg);
+  background:radial-gradient(circle,rgba(255,255,255,.9) 1.5px,transparent 1.7px) 0 0/10px 10px,rgba(191,227,208,.85)}
+#view-diary .recent-card-top{display:flex;align-items:center;gap:8px;min-width:0}
+#view-diary .recent-card .recent-dot{width:32px;height:32px}
+#view-diary .recent-card .d{display:block;font-family:var(--hand);color:#a96a78;font-size:16px;line-height:1.25;white-space:nowrap}
+#view-diary .recent-card .y{font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
+#view-diary .recent-card .recent-thumb{width:100%;height:78px;margin:0;object-fit:cover;flex:none}
+#view-diary .recent-no-photo{display:flex;align-items:center;justify-content:center;height:78px;flex:none;
+  border-radius:8px;border:1px dashed #eed6d2;color:#c07a8a;font-size:13px;letter-spacing:.15em}
+#view-diary .recent-excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:14px;line-height:1.55;color:var(--ink);word-break:break-word}
+@media (max-width:360px){#view-diary .recent-grid{gap:10px}#view-diary .recent-card{min-height:186px;padding:18px 9px 10px}}
+@media (prefers-reduced-motion:reduce){#view-diary .recent-card{transition:none}#view-diary .recent-card:hover{transform:none}}
 
 /* collection toolbar */
 #view-collect .search-box{border-color:#cfe4d6;background:rgba(255,255,248,.92);
@@ -781,7 +806,7 @@ body::before{display:none}
 
   <div class="paper-card">
     <b style="font-family:var(--serif);letter-spacing:.2em">最近的心情</b>
-    <div id="recentMoods"></div>
+    <div id="recentMoods" class="recent-grid"></div>
   </div>
   <p class="foot">one page a day, that's enough</p>
 </section>
@@ -1084,11 +1109,14 @@ function renderRecent(){
   const box=document.getElementById("recentMoods");
   if(!keys.length){box.innerHTML='<div class="empty-tip">还没有记录，从今天开始吧 ♡</div>';return}
   box.innerHTML=keys.map(ds=>{const r=data.moods[ds],m=MOODS.find(x=>x.key===r.level)||MOODS[2];
-    return '<div class="recent-item" onclick="editDay(\''+ds+'\')">'
-      +'<div class="recent-dot" style="background:'+m.bg+'">'+moodFaceSVG(m,30)+"</div>"
-      +'<div><div class="d">'+fmtDate(ds)+" · "+m.label+'</div>'
-      +(r.note?'<div class="t">'+esc(r.note)+"</div>":"")+"</div>"
-      +(r.photos&&r.photos.length?'<img class="recent-thumb" data-file="'+r.photos[0]+'" alt="">':"")+"</div>"}).join("");
+    const p=ds.split("-");
+    return '<button type="button" class="recent-card" onclick="editDay(\''+ds+'\')" aria-label="打开 '+fmtDate(ds)+' 的记录">'
+      +'<span class="recent-card-top"><span class="recent-dot" style="background:'+m.bg+'">'+moodFaceSVG(m,28)+"</span>"
+      +'<span><span class="d">'+(+p[1])+" 月 "+(+p[2])+" 日 · "+m.label+'</span>'
+      +'<span class="y">'+p[0]+" 年</span></span></span>"
+      +(r.photos&&r.photos.length?'<img class="recent-thumb" data-file="'+r.photos[0]+'" alt="">'
+        :'<span class="recent-no-photo" style="background:'+m.bg+'">♡</span>')
+      +'<span class="recent-excerpt">'+esc(r.note||"这一天没有写字，只留下了心情。")+"</span></button>"}).join("");
   box.querySelectorAll("img[data-file]").forEach(async img=>{
     try{const blob=await fileGet(img.dataset.file);if(blob)img.src=URL.createObjectURL(blob)}catch(e){}
   });

@@ -613,10 +613,11 @@ body::before{display:none}
   border-left:1px dashed rgba(160,110,120,.35);border-right:1px dashed rgba(160,110,120,.35)}
 #view-diary .recent-card:nth-child(even)::before{transform:translateX(-50%) rotate(3deg);
   background:radial-gradient(circle,rgba(255,255,255,.9) 1.5px,transparent 1.7px) 0 0/10px 10px,rgba(191,227,208,.85)}
-#view-diary .recent-card-top{display:flex;align-items:center;gap:8px;min-width:0}
-#view-diary .recent-card .recent-dot{width:32px;height:32px}
-#view-diary .recent-card .d{display:block;font-family:var(--hand);color:#a96a78;font-size:16px;line-height:1.25;white-space:nowrap}
-#view-diary .recent-card .y{font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
+#view-diary .recent-card-top{display:flex;align-items:center;gap:8px;min-width:0;width:100%}
+#view-diary .recent-card .recent-dot{width:32px;height:32px;flex:none}
+#view-diary .recent-card-top>span:last-child{flex:1 1 auto;min-width:0}
+#view-diary .recent-card .d{display:block;font-family:var(--hand);color:#a96a78;font-size:15px;line-height:1.3;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-diary .recent-card .y{display:block;font-size:12px;color:var(--ink-soft);letter-spacing:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #view-diary .recent-card .recent-thumb{width:100%;height:78px;margin:0;object-fit:cover;flex:none}
 #view-diary .recent-no-photo{display:flex;align-items:center;justify-content:center;height:78px;flex:none;
   border-radius:8px;border:1px dashed #eed6d2;color:#c07a8a;font-size:13px;letter-spacing:.15em}
@@ -1112,8 +1113,8 @@ function renderRecent(){
     const p=ds.split("-");
     return '<button type="button" class="recent-card" onclick="editDay(\''+ds+'\')" aria-label="打开 '+fmtDate(ds)+' 的记录">'
       +'<span class="recent-card-top"><span class="recent-dot" style="background:'+m.bg+'">'+moodFaceSVG(m,28)+"</span>"
-      +'<span><span class="d">'+(+p[1])+" 月 "+(+p[2])+" 日 · "+m.label+'</span>'
-      +'<span class="y">'+p[0]+" 年</span></span></span>"
+      +'<span><span class="d">'+(+p[1])+" 月 "+(+p[2])+" 日</span>"
+      +'<span class="y">'+m.label+"·"+p[0]+"年</span></span></span>"
       +(r.photos&&r.photos.length?'<img class="recent-thumb" data-file="'+r.photos[0]+'" alt="">'
         :'<span class="recent-no-photo" style="background:'+m.bg+'">♡</span>')
       +'<span class="recent-excerpt">'+esc(r.note||"这一天没有写字，只留下了心情。")+"</span></button>"}).join("");

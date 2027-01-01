@@ -625,6 +625,37 @@ body::before{display:none}
   font-size:14px;line-height:1.55;color:var(--ink);word-break:break-word}
 @media (max-width:360px){#view-diary .recent-grid{gap:10px}#view-diary .recent-card{min-height:186px;padding:18px 9px 10px}}
 @media (prefers-reduced-motion:reduce){#view-diary .recent-card{transition:none}#view-diary .recent-card:hover{transform:none}}
+/* recent moods: popup window for one day */
+#view-diary .recent-modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  padding:18px;background:rgba(107,90,82,.42);backdrop-filter:blur(2px)}
+#view-diary .recent-modal.open{display:flex}
+#view-diary .recent-window{position:relative;width:min(100%,520px);max-height:min(86vh,760px);overflow-y:auto;
+  -webkit-overflow-scrolling:touch;padding:30px 22px 22px;border-radius:18px;border:1px solid #f0d9d6;
+  background:linear-gradient(180deg,rgba(255,253,248,.98),rgba(253,241,240,.98));
+  box-shadow:0 18px 44px rgba(107,90,82,.28);font-family:var(--serif);color:var(--ink)}
+#view-diary .recent-window::before{content:"";position:absolute;top:10px;left:50%;width:76px;height:20px;
+  transform:translateX(-50%) rotate(-2deg);pointer-events:none;border-radius:2px;
+  background:radial-gradient(circle,rgba(255,255,255,.9) 1.5px,transparent 1.7px) 0 0/10px 10px,rgba(246,205,211,.9);
+  border-left:1px dashed rgba(160,110,120,.35);border-right:1px dashed rgba(160,110,120,.35)}
+#view-diary .recent-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;
+  border:1.5px solid #f0d9d6;background:#fff;color:#a96a78;font-size:19px;line-height:1;cursor:pointer;
+  box-shadow:0 3px 8px rgba(180,130,120,.16)}
+#view-diary .recent-window-head{display:flex;align-items:center;gap:12px;margin:8px 38px 14px 0}
+#view-diary .recent-window-head .recent-dot{width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%}
+#view-diary .recent-window-date{font-family:var(--hand);font-size:21px;line-height:1.35;color:#a96a78}
+#view-diary .recent-window-mood{font-size:14px;color:var(--ink-soft);letter-spacing:.12em}
+#view-diary .recent-window-text{white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.9;
+  padding:14px 4px;border-top:1px dashed #eed6d2;border-bottom:1px dashed #eed6d2}
+#view-diary .recent-window-photos{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+#view-diary .recent-window-photo{background:#fff;padding:7px 7px 20px;border-radius:4px;
+  box-shadow:0 4px 10px rgba(160,120,100,.2);transform:rotate(-1.5deg)}
+#view-diary .recent-window-photo:nth-child(even){transform:rotate(1.5deg)}
+#view-diary .recent-window-photo img{display:block;width:min(210px,72vw);max-height:300px;object-fit:cover;border-radius:2px}
+#view-diary .recent-window-actions{display:flex;justify-content:flex-end;margin-top:20px}
+@media (max-width:520px){#view-diary .recent-modal{padding:12px}
+  #view-diary .recent-window{max-height:88vh;padding:28px 17px 18px;border-radius:16px}
+  #view-diary .recent-window-date{font-size:19px}}
+@media (prefers-reduced-motion:reduce){#view-diary .recent-window-photo{transform:none}}
 
 /* collection toolbar */
 #view-collect .search-box{border-color:#cfe4d6;background:rgba(255,255,248,.92);
@@ -808,6 +839,13 @@ body::before{display:none}
   <div class="paper-card">
     <b style="font-family:var(--serif);letter-spacing:.2em">最近的心情</b>
     <div id="recentMoods" class="recent-grid"></div>
+  </div>
+  <div class="recent-modal" id="recentModal" role="dialog" aria-modal="true" aria-labelledby="recentWindowDate"
+    onclick="if(event.target===this)closeRecent()">
+    <div class="recent-window">
+      <button type="button" class="recent-close" onclick="closeRecent()" aria-label="关掉这一天">×</button>
+      <div id="recentWindowBody"></div>
+    </div>
   </div>
   <p class="foot">one page a day, that's enough</p>
 </section>
@@ -1111,7 +1149,7 @@ function renderRecent(){
   if(!keys.length){box.innerHTML='<div class="empty-tip">还没有记录，从今天开始吧 ♡</div>';return}
   box.innerHTML=keys.map(ds=>{const r=data.moods[ds],m=MOODS.find(x=>x.key===r.level)||MOODS[2];
     const p=ds.split("-");
-    return '<button type="button" class="recent-card" onclick="editDay(\''+ds+'\')" aria-label="打开 '+fmtDate(ds)+' 的记录">'
+    return '<button type="button" class="recent-card" onclick="openRecent(\''+ds+'\')" aria-label="打开 '+fmtDate(ds)+' 的记录">'
       +'<span class="recent-card-top"><span class="recent-dot" style="background:'+m.bg+'">'+moodFaceSVG(m,28)+"</span>"
       +'<span><span class="d">'+(+p[1])+" 月 "+(+p[2])+" 日</span>"
       +'<span class="y">'+m.label+"·"+p[0]+"年</span></span></span>"
@@ -1122,6 +1160,44 @@ function renderRecent(){
     try{const blob=await fileGet(img.dataset.file);if(blob)img.src=URL.createObjectURL(blob)}catch(e){}
   });
 }
+
+let recentOpenDate=null,recentPhotoToken=0;
+function openRecent(ds){
+  const r=data.moods[ds];if(!r)return;
+  const m=MOODS.find(x=>x.key===r.level)||MOODS[2];
+  recentOpenDate=ds;
+  const token=++recentPhotoToken;
+  const photos=r.photos&&r.photos.length?r.photos:[];
+  document.getElementById("recentWindowBody").innerHTML=
+    '<div class="recent-window-head"><span class="recent-dot" style="background:'+m.bg+'">'+moodFaceSVG(m,40)+"</span>"
+    +'<span><span class="recent-window-date" id="recentWindowDate">'+fmtDate(ds)+"</span><br>"
+    +'<span class="recent-window-mood">'+m.label+"</span></span></div>"
+    +'<div class="recent-window-text">'+esc(r.note||"这一天没有写字，只留下了心情。")+"</div>"
+    +(photos.length?'<div class="recent-window-photos">'
+      +photos.map(id=>'<figure class="recent-window-photo" style="margin:0"><img data-recent-file="'+esc(id)+'" alt="这一天的照片"></figure>').join("")
+      +"</div>":"")
+    +'<div class="recent-window-actions"><button type="button" class="btn small" onclick="editRecentDay()">改这一天</button></div>';
+  const modal=document.getElementById("recentModal");
+  modal.classList.add("open");
+  modal.querySelector(".recent-window").scrollTop=0;
+  document.body.style.overflow="hidden";
+  modal.querySelectorAll("img[data-recent-file]").forEach(async img=>{
+    try{const blob=await fileGet(img.dataset.recentFile);
+      if(blob&&token===recentPhotoToken)img.src=URL.createObjectURL(blob)}catch(e){}
+  });
+}
+function closeRecent(){
+  const modal=document.getElementById("recentModal");
+  if(!modal||!modal.classList.contains("open"))return;
+  modal.classList.remove("open");
+  recentOpenDate=null;recentPhotoToken++;
+  document.body.style.overflow="";
+}
+function editRecentDay(){
+  const ds=recentOpenDate;if(!ds)return;
+  closeRecent();editDay(ds);
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeRecent()});
 
 /* ============ check-in & wishes ============ */
 const CHECK_ITEMS=[
